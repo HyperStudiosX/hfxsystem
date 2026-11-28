@@ -1,5 +1,5 @@
 
-name: HFXSystem Release
+name: HFXSystem APT Repository Release
 
 on:
   push:
@@ -11,16 +11,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: hfxsystem-apt-release
+  cancel-in-progress: false
+
 jobs:
   build:
-    name: Build Debian Package
+    name: Build HFXSystem Debian Package
     runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -28,16 +32,15 @@ jobs:
             cmake \
             dpkg-dev
 
-      - name: Make build script executable
-        run: chmod +x build-deb.sh
+      - name: Build Debian package
+        run: |
+          chmod +x build-deb.sh
+          ./build-deb.sh
 
-      - name: Build HFXSystem
-        run: ./build-deb.sh
-
-      - name: Upload Debian package
+      - name: Upload Debian package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: hfxsystem-amd64
+          name: hfxsystem-deb
           path: hfxsystem_*.deb
           if-no-files-found: error
 
@@ -50,3 +53,114 @@ jobs:
             hfxsystem_*.deb \
             --title "HFXSystem ${GITHUB_REF_NAME}" \
             --generate-notes
+
+  publish-apt:
+    name: Publish Signed APT Repository
+    needs: build
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install APT repository tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            dpkg-dev \
+            apt-utils \
+            gnupg
+
+      - name: Download Debian package
+        uses: actions/download-artifact@v4
+        with:
+          name: hfxsystem-deb
+          path: packages
+
+      - name: Import signing key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "ERROR: APT_GPG_PRIVATE_KEY secret is missing"
+            exit 1
+          fi
+
+          mkdir -p ~/.gnupg
+          chmod 700 ~/.gnupg
+
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" \
+            | gpg --batch --import
+
+      - name: Create signed APT repository
+        run: |
+          set -euo pipefail
+
+          SITE="$GITHUB_WORKSPACE/site"
+
+          mkdir -p "$SITE/pool/main/h/hfxsystem"
+          mkdir -p "$SITE/dists/stable/main/binary-amd64"
+
+          cp packages/*.deb "$SITE/pool/main/h/hfxsystem/"
+
+          dpkg-scanpackages \
+            --arch amd64 \
+            "$SITE/pool" /dev/null \
+            | gzip -9c \
+            > "$SITE/dists/stable/main/binary-amd64/Packages.gz"
+
+          dpkg-scanpackages \
+            --arch amd64 \
+            "$SITE/pool" /dev/null \
+            > "$SITE/dists/stable/main/binary-amd64/Packages"
+
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="HyperForgeX" \
+            -o APT::FTPArchive::Release::Label="HFXSystem" \
+            -o APT::FTPArchive::Release::Suite="stable" \
+            -o APT::FTPArchive::Release::Codename="stable" \
+            -o APT::FTPArchive::Release::Architectures="amd64" \
+            -o APT::FTPArchive::Release::Components="main" \
+            release "$SITE/dists/stable" \
+            > "$SITE/dists/stable/Release"
+
+          FPR="$(gpg --batch --with-colons --list-secret-keys \
+            | awk -F: '$1 == "fpr" {print $10; exit}')"
+
+          if [ -z "$FPR" ]; then
+            echo "ERROR: Signing key not found"
+            exit 1
+          fi
+
+          gpg --batch --yes --local-user "$FPR" \
+            --clearsign \
+            --output "$SITE/dists/stable/InRelease" \
+            "$SITE/dists/stable/Release"
+
+          gpg --batch --yes --local-user "$FPR" \
+            --armor --detach-sign \
+            --output "$SITE/dists/stable/Release.gpg" \
+            "$SITE/dists/stable/Release"
+
+          gpg --batch --export "$FPR" \
+            > "$SITE/hfxsystem-archive-keyring.gpg"
+
+          echo "APT repository generated successfully."
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
