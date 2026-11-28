@@ -1,0 +1,52 @@
+
+name: HFXSystem Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Debian Package
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            dpkg-dev
+
+      - name: Make build script executable
+        run: chmod +x build-deb.sh
+
+      - name: Build HFXSystem
+        run: ./build-deb.sh
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfxsystem-amd64
+          path: hfxsystem_*.deb
+          if-no-files-found: error
+
+      - name: Upload package to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            hfxsystem_*.deb \
+            --title "HFXSystem ${GITHUB_REF_NAME}" \
+            --generate-notes
