@@ -16,6 +16,7 @@
 #include <sys/utsname.h>
 #include <unistd.h>
 #include <vector>
+#include <cmath>
 
 namespace fs = std::filesystem;
 
