@@ -23,11 +23,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential \
+            cmake \
             dpkg-dev \
             apt-utils \
             gnupg
 
-      - name: Build package
+      - name: Build Debian package
         run: |
           chmod +x build-deb.sh
           ./build-deb.sh
@@ -36,28 +37,36 @@ jobs:
         env:
           PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
         run: |
+          test -n "$PRIVATE_KEY" || {
+            echo "Signing key missing"
+            exit 1
+          }
+
           mkdir -p ~/.gnupg
           chmod 700 ~/.gnupg
           printf '%s\n' "$PRIVATE_KEY" | gpg --batch --import
 
-      - name: Create APT repository
+      - name: Generate APT repository
         run: |
-          set -e
+          set -euo pipefail
 
           mkdir -p repo/pool/main/h/hfxsystem
           mkdir -p repo/dists/stable/main/binary-amd64
 
           cp hfxsystem_*.deb repo/pool/main/h/hfxsystem/
 
-          dpkg-scanpackages --arch amd64 repo/pool /dev/null \
-            | gzip -9c \
-            > repo/dists/stable/main/binary-amd64/Packages.gz
-
-          dpkg-scanpackages --arch amd64 repo/pool /dev/null \
+          dpkg-scanpackages \
+            --arch amd64 \
+            repo/pool /dev/null \
             > repo/dists/stable/main/binary-amd64/Packages
+
+          gzip -9c \
+            repo/dists/stable/main/binary-amd64/Packages \
+            > repo/dists/stable/main/binary-amd64/Packages.gz
 
           apt-ftparchive \
             -o APT::FTPArchive::Release::Origin="HyperForgeX" \
+            -o APT::FTPArchive::Release::Label="HFXSystem" \
             -o APT::FTPArchive::Release::Suite="stable" \
             -o APT::FTPArchive::Release::Codename="stable" \
             -o APT::FTPArchive::Release::Architectures="amd64" \
@@ -65,8 +74,11 @@ jobs:
             release repo/dists/stable \
             > repo/dists/stable/Release
 
-          FPR=$(gpg --batch --with-colons --list-secret-keys \
+          FPR=$(gpg --batch --with-colons \
+            --list-secret-keys \
             | awk -F: '$1=="fpr"{print $10; exit}')
+
+          test -n "$FPR"
 
           gpg --batch --yes --local-user "$FPR" \
             --clearsign \
@@ -81,12 +93,11 @@ jobs:
           gpg --batch --export "$FPR" \
             > repo/hfxsystem-archive-keyring.gpg
 
-      - name: Publish repository
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publish APT repository
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
           git fetch origin gh-pages || true
 
@@ -94,8 +105,8 @@ jobs:
           git rm -rf . || true
 
           cp -a repo/. .
-
           touch .nojekyll
+
           git add .
           git commit -m "Publish HFXSystem APT repository"
           git push origin HEAD:gh-pages --force
