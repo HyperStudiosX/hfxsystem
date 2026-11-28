@@ -1,0 +1,12 @@
+
+Package: hfxsystem
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: any
+Maintainer: HyperForgeX <packages@hyperforgex.dev>
+Description: HFXSystem Neon Linux System Information Tool
+ A professional Neofetch-inspired Linux system information utility.
+ Displays operating system, hostname, kernel, uptime, CPU, GPU,
+ memory, disk, network information and terminal colors.
+Depends: libc6, libstdc++6
