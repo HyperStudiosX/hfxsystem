@@ -1,0 +1,9 @@
+
+hfxsystem (1.0.0-1) unstable; urgency=medium
+
+  * Initial Debian package release.
+  * Add C++17-based Linux system information utility.
+  * Add CMake build and installation support.
+
+ -- HyperForgeX <packages@hyperforgex.dev>  Sun, 29 Nov 2026 19:00:00 +0530
+  
