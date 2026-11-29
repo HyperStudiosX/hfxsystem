@@ -23,15 +23,17 @@ namespace fs = std::filesystem;
 struct Colors {
     bool enabled = true;
 
-    const char* reset = "\033[0m";
-    const char* cyan = "\033[38;5;51m";
-    const char* magenta = "\033[38;5;213m";
-    const char* green = "\033[38;5;82m";
-    const char* yellow = "\033[38;5;220m";
-    const char* red = "\033[38;5;203m";
-    const char* white = "\033[38;5;255m";
-    const char* muted = "\033[38;5;245m";
-    const char* bold = "\033[1m";
+    const char* reset   = "\033[0m";
+    const char* cyan    = "\033[38;5;99m";
+    const char* magenta = "\033[38;5;141m";
+    const char* blue    = "\033[38;5;75m";
+    const char* purple  = "\033[38;5;135m";
+    const char* green   = "\033[38;5;82m";
+    const char* yellow  = "\033[38;5;220m";
+    const char* red     = "\033[38;5;203m";
+    const char* white   = "\033[38;5;255m";
+    const char* muted   = "\033[38;5;245m";
+    const char* bold    = "\033[1m";
 
     std::string paint(const char* color,
                       const std::string& value) const {
@@ -360,17 +362,22 @@ void show(const Colors& c) {
     char hostname[256]{};
     gethostname(hostname, sizeof(hostname) - 1);
 
+    // HFXSystem original circular spiral logo
     const std::vector<std::string> logo = {
-        "       .-+oooooo+-.       ",
-        "    .:+oooooooooooo+:.    ",
-        "  .-+oooooooooooooooo+-.  ",
-        " /oooooo H F X oooooooo\\ ",
-        "/oooooooooooooooooooooooo\\",
-        "\\oooooooooooooooooooooooo/",
-        " \\oooooooooooooooooooooo/ ",
-        "  '-+oooooooooooooooo+-'  ",
-        "     ':oooooooooooo:'     ",
-        "        '-+oooo+-'        "
+        "          .-+*####*+-.          ",
+        "       .:+##*+=--=+*##+:.       ",
+        "     .+##*-.          -*##+.     ",
+        "    +##+.    .-====-.   .+##+    ",
+        "   *##=    .+##*++*##+.   =##*   ",
+        "  +##=    :##+.    .+##:   =##+  ",
+        "  *##:    +##:      :##+   :##*  ",
+        "  *##:    +##:  .---+##+   :##*  ",
+        "  +##=    :##+.  :+*##*-.  =##+  ",
+        "   *##=    .+##*+=-:.    =##*    ",
+        "    +##+.    '-.       .+##+     ",
+        "     .+##*-.          -*##+.     ",
+        "       .:+##*+=--=+*##+:.       ",
+        "          '-+*####*+-'          "
     };
 
     std::vector<std::pair<std::string, std::string>> info = {
@@ -396,9 +403,14 @@ void show(const Colors& c) {
     size_t rows = std::max(logo.size(), info.size());
 
     for (size_t i = 0; i < rows; ++i) {
-        std::string left = i < logo.size() ? logo[i] : "";
+        if (i < logo.size()) {
+            const char* logoColor =
+                i < logo.size() / 2 ? c.blue : c.purple;
 
-        std::cout << c.paint(c.magenta, left);
+            std::cout << c.paint(logoColor, logo[i]);
+        } else {
+            std::cout << std::string(34, ' ');
+        }
 
         if (i < info.size()) {
             const auto& [key, value] = info[i];
@@ -406,7 +418,7 @@ void show(const Colors& c) {
             std::cout << "   ";
 
             if (i == 0) {
-                std::cout << c.paint(c.cyan, key);
+                std::cout << c.paint(c.purple, key);
             } else if (key == "----------------") {
                 std::cout << c.paint(c.muted,
                                      "------------------------------");
@@ -427,9 +439,10 @@ void show(const Colors& c) {
 
     std::cout << "\n   ";
 
+    // Purple and blue terminal palette
     const std::array<const char*, 8> palette = {
-        "48;5;0", "48;5;196", "48;5;46", "48;5;226",
-        "48;5;33", "48;5;201", "48;5;51", "48;5;255"
+        "48;5;17", "48;5;18", "48;5;19", "48;5;20",
+        "48;5;54", "48;5;55", "48;5;99", "48;5;141"
     };
 
     for (const char* color : palette) {
