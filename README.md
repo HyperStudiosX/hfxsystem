@@ -3,79 +3,58 @@
 
 **HFXSystem** is a neon-themed Linux system information utility inspired by Neofetch.
 
-It displays useful system information directly inside your terminal with a custom HFX ASCII logo.
+It displays useful system information directly in your terminal with a custom HFX ASCII logo.
 
 ## Features
 
 - Custom HFX ASCII logo
-- Operating system information
-- Hostname and kernel
+- Operating system, hostname and kernel information
 - System uptime
-- CPU information
-- GPU detection
-- RAM usage and percentage
-- Disk usage and percentage
-- Network IP information
+- CPU and GPU detection
+- RAM and disk usage
+- Network information
 - Shell information
 - Installed package count
-- Terminal color palette
 - Neon terminal colors
 - No-color mode
 
-## Preview
+## Build from source
 
-Run:
-
-```bash
-hfxsystem
-```
-
-## Requirements
+### Requirements
 
 - Ubuntu or Debian-based Linux
 - C++17 compiler
 - CMake 3.16+
-- dpkg and dpkg-deb
+- Git
 
-## Build from source
-
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/HFXSystem.git
-cd HFXSystem
-```
-
-Install build dependencies:
+### Install dependencies
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake dpkg-dev git -y
+sudo apt install -y build-essential cmake git
 ```
 
-Make the build script executable:
+### Clone the repository
 
 ```bash
-chmod +x build-deb.sh
+git clone https://github.com/HyperStudiosX/hfxsystem.git
+cd hfxsystem
 ```
 
-Build the Debian package:
+### Compile
 
 ```bash
-./build-deb.sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
 ```
 
-The generated `.deb` package will appear in the project root.
-
-## Install
-
-Install the generated package:
+### Install
 
 ```bash
-sudo apt install ./hfxsystem_1.0.0_amd64.deb
+sudo cmake --install build
 ```
 
-Run HFXSystem:
+### Run
 
 ```bash
 hfxsystem
@@ -89,48 +68,28 @@ hfxsystem
 | `hfxsystem --help` | Show help |
 | `hfxsystem --version` | Show version |
 | `hfxsystem --no-color` | Disable colors |
-| `hfxsystem --logo` | Display only the logo |
+| `hfxsystem --logo` | Logo option |
 
-## Project Structure
+## Debian packaging
 
-```text
-HFXSystem/
-├── src/
-│   └── main.cpp
-├── packaging/
-│   ├── control
-│   └── hfxsystem.1
-├── .github/
-│   └── workflows/
-│       └── release.yml
-├── CMakeLists.txt
-├── build-deb.sh
-└── README.md
-```
+HFXSystem includes Debian packaging metadata in the `debian/` directory.
 
-## Releases
+The source package is configured to use the `3.0 (quilt)` format.
 
-GitHub Actions automatically builds an AMD64 Debian package when a version tag is pushed.
+## Official APT availability
 
-Example:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-The generated `.deb` package will be attached to the GitHub Release.
-
-## APT Installation
-
-A GitHub Release containing `.deb` files does not automatically create an APT repository.
-
-A signed APT repository and repository configuration must be published separately before users can install HFXSystem using:
+The long-term goal is to make HFXSystem available through official Debian and Ubuntu repositories, so users can install it with:
 
 ```bash
 sudo apt update
 sudo apt install hfxsystem
 ```
+
+This requires package review and acceptance into the distribution repositories. A GitHub release or custom APT repository does not automatically make it available in official repositories.
+
+## Repository
+
+https://github.com/HyperStudiosX/hfxsystem
 
 ## License
 
@@ -138,4 +97,4 @@ MIT License.
 
 ## Author
 
-**HyperForgeX**
+HyperForgeX
