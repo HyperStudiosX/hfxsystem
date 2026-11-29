@@ -1,0 +1,4 @@
+
+version=5
+https://github.com/HyperStudiosX/hfxsystem/releases \
+  .*/archive/refs/tags/v?@ANY_VERSION@\.tar\.gz
