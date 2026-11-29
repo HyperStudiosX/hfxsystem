@@ -1,0 +1,13 @@
+
+HFXSystem for Debian
+====================
+
+HFXSystem is a C++17 terminal system information utility.
+
+The package is built using CMake and debhelper.
+
+Upstream source:
+https://github.com/HyperStudiosX/hfxsystem
+
+Homepage:
+https://hyperstudiosx.github.io/hfxsystem/
