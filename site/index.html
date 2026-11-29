@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
+
+    <title>HFXSystem | HyperForgeX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080b16;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .brand {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 100px auto;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #22d3ee;
+            font-size: clamp(42px, 8vw, 72px);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .terminal {
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 35px 0;
+            text-align: left;
+            overflow-x: auto;
+        }
+
+        .terminal p {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        code {
+            color: #a5f3fc;
+            font-family: monospace;
+            line-height: 2;
+            white-space: nowrap;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        .button:hover {
+            background: #0e7490;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 55px;
+        }
+
+        .feature {
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 10px;
+            padding: 22px;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">HFXSystem</div>
+</header>
+
+<main>
+
+    <h1>HFXSystem</h1>
+
+    <p class="subtitle">
+        A neon-themed Linux system information utility.
+        <br>
+        Built with C++ by HyperForgeX.
+    </p>
+
+    <div class="terminal">
+        <p>Install HFXSystem</p>
+
+        <code>
+            curl -fsSLO https://hyperstudiosx.github.io/hfxsystem/install.sh
+            <br>
+            less install.sh
+            <br>
+            sudo bash install.sh
+        </code>
+    </div>
+
+    <a class="button"
+       href="https://github.com/HyperStudiosX/hfxsystem">
+       View on GitHub
+    </a>
+
+    <a class="button"
+       href="install.sh">
+       Installer Script
+    </a>
+
+    <section class="features">
+
+        <div class="feature">System Information</div>
+        <div class="feature">CPU & GPU Detection</div>
+        <div class="feature">RAM & Disk Usage</div>
+        <div class="feature">Network Information</div>
+        <div class="feature">Neon Terminal Colors</div>
+        <div class="feature">Custom HFX ASCII Logo</div>
+
+    </section>
+
+</main>
+
+<footer>
+    HFXSystem © 2026 · HyperForgeX
+</footer>
+
+</body>
+</html>
