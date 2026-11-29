@@ -1,0 +1,21 @@
+
+Source: hfxsystem
+Section: utils
+Priority: optional
+Maintainer: HyperForgeX <packages@hyperforgex.dev>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ g++
+Standards-Version: 4.7.2
+Homepage: https://github.com/HyperStudiosX/hfxsystem
+Rules-Requires-Root: no
+
+Package: hfxsystem
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Neon-themed Linux system information utility
+ HFXSystem is a terminal system information utility inspired by
+ Neofetch. It displays operating system, hostname, kernel, uptime,
+ CPU, GPU, memory, disk and network information.
+  
