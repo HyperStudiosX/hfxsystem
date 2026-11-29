@@ -2,16 +2,18 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REPO="https://raw.githubusercontent.com/HyperStudiosX/hfxsystem/gh-pages"
+REPO="https://hyperstudiosx.github.io/hfxsystem"
 KEYRING="/usr/share/keyrings/hfxsystem-archive-keyring.gpg"
 SOURCE="/etc/apt/sources.list.d/hfxsystem.sources"
 
 if [[ "$EUID" -ne 0 ]]; then
-    echo "Run using: sudo bash install.sh"
+    echo "Please run: sudo bash install.sh"
     exit 1
 fi
 
-echo "Installing HFXSystem APT repository..."
+echo "================================"
+echo "     HFXSystem APT Installer"
+echo "================================"
 
 apt-get update
 apt-get install -y ca-certificates curl
@@ -19,23 +21,30 @@ apt-get install -y ca-certificates curl
 TMP_KEY="$(mktemp)"
 trap 'rm -f "$TMP_KEY"' EXIT
 
-curl -fsSL "$REPO/hfxsystem-archive-keyring.gpg" -o "$TMP_KEY"
+echo "[1/3] Downloading repository signing key..."
 
-install -m 0644 "$TMP_KEY" "$KEYRING"
+curl -fsSL \
+    "$REPO/hfxsystem-archive-keyring.gpg" \
+    -o "$TMP_KEY"
+
+install -D -m 0644 "$TMP_KEY" "$KEYRING"
+
+echo "[2/3] Configuring APT repository..."
 
 cat > "$SOURCE" <<EOF
 Types: deb
 URIs: $REPO
-Suites: ./
+Suites: stable
 Components: main
 Architectures: amd64
 Signed-By: $KEYRING
 EOF
 
-apt-get update
+echo "[3/3] Installing HFXSystem..."
 
-echo "Installing HFXSystem..."
+apt-get update
 apt-get install -y hfxsystem
 
-echo "HFXSystem installed successfully!"
+echo
+echo "HFXSystem installation completed!"
 echo "Run: hfxsystem"
