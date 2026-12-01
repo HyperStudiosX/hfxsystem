@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050a07">
+    <title>RAM & Memory | HFXSystem</title>
+    <meta name="description" content="Explore Linux RAM, memory usage and swap information with HFXSystem.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="glow"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">H</span>
+            <span>HFX<span class="accent">System</span></span>
+        </a>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    MEMORY INTELLIGENCE
+                </div>
+
+                <h1>Understand your <span class="accent">RAM.</span></h1>
+
+                <p class="hero-description">
+                    Explore installed memory, available RAM, memory consumption
+                    and swap space using Linux system utilities.
+                </p>
+
+                <a href="#memory-details" class="button-primary">
+                    Explore memory <i data-lucide="arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>memory-info</span>
+                    <span class="terminal-status">SYSTEM</span>
+                </div>
+
+                <div class="terminal-content">
+                    <p><span class="terminal-green">root@linux</span>:~# free -h</p>
+                    <p class="terminal-muted">              total   used   free</p>
+                    <p class="terminal-muted">Mem:          7.8Gi  2.1Gi  4.9Gi</p>
+                    <p class="terminal-muted">Swap:         2.0Gi  0.0Gi  2.0Gi</p>
+                    <p><span class="terminal-green">root@linux</span>:~# <span class="cursor">▋</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container" id="memory-details">
+            <div class="section-heading">
+                <span class="eyebrow">MEMORY OVERVIEW</span>
+                <h2>Inside your <span class="accent">memory.</span></h2>
+                <p>Understand the key memory components of a Linux system.</p>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card">
+                    <i data-lucide="memory-stick"></i>
+                    <h3>Total RAM</h3>
+                    <p>The total physical memory available to the operating system.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="activity"></i>
+                    <h3>Used memory</h3>
+                    <p>Memory currently used by applications and the operating system.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="check-circle"></i>
+                    <h3>Available memory</h3>
+                    <p>An estimate of memory available for new applications.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="database"></i>
+                    <h3>Cached memory</h3>
+                    <p>Memory used by Linux for caches that can be reclaimed when needed.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="hard-drive"></i>
+                    <h3>Swap space</h3>
+                    <p>Disk space used as virtual memory when configured by the system.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="gauge"></i>
+                    <h3>Memory usage</h3>
+                    <p>Helps understand how much memory applications and services consume.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">MEMORY COMMANDS</span>
+                <h2>Inspect your <span class="accent">RAM.</span></h2>
+                <p>Copy and run these commands in your Linux terminal.</p>
+            </div>
+
+            <div class="command-list">
+                <article class="command-card">
+                    <div>
+                        <h3>Memory overview</h3>
+                        <p>Display total, used, free and available memory.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>free -h</code>
+                        <button class="copy-button" data-copy="free -h" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Detailed memory information</h3>
+                        <p>Read memory statistics from the Linux kernel.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>cat /proc/meminfo</code>
+                        <button class="copy-button" data-copy="cat /proc/meminfo" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Memory statistics</h3>
+                        <p>Display memory statistics in a summarized format.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>vmstat -s</code>
+                        <button class="copy-button" data-copy="vmstat -s" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Live process memory</h3>
+                        <p>Monitor processes and their resource usage.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>top</code>
+                        <button class="copy-button" data-copy="top" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Swap information</h3>
+                        <p>Show configured swap devices and files.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>swapon --show</code>
+                        <button class="copy-button" data-copy="swapon --show" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">IMPORTANT CONCEPTS</span>
+                <h2>Memory terminology <span class="accent">explained.</span></h2>
+            </div>
+
+            <div class="troubleshooting-list">
+                <article class="trouble-item">
+                    <h3><i data-lucide="memory-stick"></i> RAM</h3>
+                    <p>
+                        Random Access Memory is the computer's fast working memory.
+                        Applications use it while running.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="check-circle"></i> Available memory</h3>
+                    <p>
+                        Available memory estimates how much RAM can be used by
+                        new applications without requiring the system to swap.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="database"></i> Cache and buffers</h3>
+                    <p>
+                        Linux uses otherwise unused RAM to cache data and improve
+                        performance. Much of this memory can be reclaimed when needed.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="hard-drive"></i> Swap</h3>
+                    <p>
+                        Swap provides additional virtual memory backed by storage.
+                        It is generally slower than physical RAM.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="docs-box">
+                <div>
+                    <span class="eyebrow">NEXT COMPONENT</span>
+                    <h2>Explore storage information.</h2>
+                    <p>Understand disk space, partitions and filesystem usage.</p>
+                </div>
+                <a href="storage.html" class="button-primary">
+                    Explore storage <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+                <span>HFX<span class="accent">System</span></span>
+            </a>
+            <p>Know your system. Own your terminal.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="year"></span> HFXSystem. Built for Linux.
+        </p>
+    </footer>
+
+    <div class="copy-toast" id="copyToast">Command copied!</div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(button => {
+            button.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(button.dataset.copy);
+
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Command copied!";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                } catch (error) {
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Clipboard unavailable";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                }
+            });
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
