@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050a07">
+    <title>Network Information | HFXSystem</title>
+    <meta name="description" content="Explore Linux network information, IP addresses, DNS, routes and connectivity using HFXSystem guides.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="glow"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">H</span>
+            <span>HFX<span class="green">System</span></span>
+        </a>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Docs</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer" class="nav-github">
+            <i data-lucide="github"></i> GitHub
+        </a>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-hero reveal-element">
+            <div class="section-tag">
+                <span class="status-dot"></span>
+                NETWORK MODULE
+            </div>
+
+            <h1>Network <span class="green">Information</span></h1>
+
+            <p>
+                Understand your Linux network environment. Explore IP addresses,
+                interfaces, routing tables, DNS configuration and connectivity.
+            </p>
+        </section>
+
+        <section class="info-grid reveal-element">
+            <article class="info-card">
+                <div class="card-icon"><i data-lucide="globe"></i></div>
+                <h3>IP Address</h3>
+                <p>View the network addresses assigned to your system interfaces.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="card-icon"><i data-lucide="network"></i></div>
+                <h3>Interfaces</h3>
+                <p>Inspect available network interfaces and their current state.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="card-icon"><i data-lucide="route"></i></div>
+                <h3>Routing</h3>
+                <p>Understand how your system routes network traffic.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="card-icon"><i data-lucide="globe-2"></i></div>
+                <h3>DNS</h3>
+                <p>Check how your system resolves domain names.</p>
+            </article>
+        </section>
+
+        <section class="content-section reveal-element">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">NETWORK DETAILS</span>
+                    <h2>Network <span class="green">Overview</span></h2>
+                </div>
+            </div>
+
+            <div class="detail-list">
+                <div class="detail-row">
+                    <div>
+                        <h3>IP Address</h3>
+                        <p>Identifies a device or interface on a network.</p>
+                    </div>
+                    <span class="detail-label">IPv4 / IPv6</span>
+                </div>
+
+                <div class="detail-row">
+                    <div>
+                        <h3>Network Interface</h3>
+                        <p>A virtual or physical connection used for network communication.</p>
+                    </div>
+                    <span class="detail-label">Interface</span>
+                </div>
+
+                <div class="detail-row">
+                    <div>
+                        <h3>Default Gateway</h3>
+                        <p>The next-hop device used for traffic outside the local network.</p>
+                    </div>
+                    <span class="detail-label">Routing</span>
+                </div>
+
+                <div class="detail-row">
+                    <div>
+                        <h3>DNS Resolver</h3>
+                        <p>Helps translate domain names into IP addresses.</p>
+                    </div>
+                    <span class="detail-label">DNS</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section reveal-element">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">COMMAND LIBRARY</span>
+                    <h2>Useful Network <span class="green">Commands</span></h2>
+                </div>
+            </div>
+
+            <div class="command-list">
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Network Interfaces</h3>
+                        <p>Display IP addresses and interface information.</p>
+                        <code>ip addr</code>
+                    </div>
+                    <button class="copy-btn" data-copy="ip addr">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Routing Table</h3>
+                        <p>Display the system's network routes.</p>
+                        <code>ip route</code>
+                    </div>
+                    <button class="copy-btn" data-copy="ip route">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Interface Status</h3>
+                        <p>Show network interfaces and their states.</p>
+                        <code>ip link</code>
+                    </div>
+                    <button class="copy-btn" data-copy="ip link">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Assigned IP Addresses</h3>
+                        <p>Print IP addresses assigned to the host.</p>
+                        <code>hostname -I</code>
+                    </div>
+                    <button class="copy-btn" data-copy="hostname -I">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Connectivity Test</h3>
+                        <p>Test whether a domain responds to network requests.</p>
+                        <code>ping -c 4 example.com</code>
+                    </div>
+                    <button class="copy-btn" data-copy="ping -c 4 example.com">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>DNS Lookup</h3>
+                        <p>Resolve a domain name using the system resolver.</p>
+                        <code>getent hosts example.com</code>
+                    </div>
+                    <button class="copy-btn" data-copy="getent hosts example.com">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>DNS Configuration</h3>
+                        <p>Display resolver status on systems using systemd-resolved.</p>
+                        <code>resolvectl status</code>
+                    </div>
+                    <button class="copy-btn" data-copy="resolvectl status">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-info">
+                        <h3>Listening Ports</h3>
+                        <p>Display listening network sockets. Root access may show more details.</p>
+                        <code>ss -tulpen</code>
+                    </div>
+                    <button class="copy-btn" data-copy="ss -tulpen">
+                        <i data-lucide="copy"></i> Copy
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="notice-box reveal-element">
+            <div class="notice-icon"><i data-lucide="info"></i></div>
+            <div>
+                <h3>VPS & Container Environment</h3>
+                <p>
+                    On VPS, Docker and Pterodactyl environments, network interfaces
+                    and IP addresses may be virtualized or restricted. The information
+                    displayed inside a container may differ from the physical host.
+                </p>
+            </div>
+        </section>
+
+        <section class="page-navigation reveal-element">
+            <a href="system.html" class="page-nav-link">
+                <i data-lucide="arrow-left"></i>
+                <span>
+                    <small>PREVIOUS MODULE</small>
+                    <strong>System Information</strong>
+                </span>
+            </a>
+
+            <a href="documentation.html" class="page-nav-link next">
+                <span>
+                    <small>NEXT MODULE</small>
+                    <strong>Documentation</strong>
+                </span>
+                <i data-lucide="arrow-right"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <div id="copyToast" class="copy-toast">Command copied!</div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+                <span>HFX<span class="green">System</span></span>
+            </a>
+
+            <p>Powerful system information. Simple Linux experience.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="installation.html">Installation</a>
+                <a href="commands.html">Commands</a>
+                <a href="documentation.html">Documentation</a>
+                <a href="about.html">About</a>
+                <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+
+            <p class="copyright">
+                © <span id="year"></span> HFXSystem. Built for Linux.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(button => {
+            button.addEventListener("click", async () => {
+                const command = button.dataset.copy;
+
+                try {
+                    await navigator.clipboard.writeText(command);
+
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Command copied!";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                } catch {
+                    button.textContent = "Copy unavailable";
+                }
+            });
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
