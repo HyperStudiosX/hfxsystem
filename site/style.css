@@ -1269,3 +1269,31 @@ a {
         transition-duration: .01ms !important;
     }
 }
+
+/* JAVASCRIPT INTERACTION EFFECTS */
+
+.reveal-element {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.reveal-element.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.navbar.scrolled {
+    background: rgba(5,10,7,.96);
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .reveal-element {
+        opacity: 1;
+        transform: none;
+    }
+}
+
