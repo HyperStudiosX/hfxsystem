@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050a07">
+    <title>Storage Information | HFXSystem</title>
+    <meta name="description" content="Explore Linux disk space, partitions, filesystems and storage commands with HFXSystem.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="glow"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">H</span>
+            <span>HFX<span class="accent">System</span></span>
+        </a>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    STORAGE INTELLIGENCE
+                </div>
+
+                <h1>Explore your <span class="accent">storage.</span></h1>
+
+                <p class="hero-description">
+                    Understand disk capacity, filesystem usage, partitions
+                    and storage devices across your Linux environment.
+                </p>
+
+                <a href="#storage-details" class="button-primary">
+                    Explore storage <i data-lucide="arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>storage-info</span>
+                    <span class="terminal-status">SYSTEM</span>
+                </div>
+
+                <div class="terminal-content">
+                    <p><span class="terminal-green">root@linux</span>:~# df -h</p>
+                    <p class="terminal-muted">Filesystem      Size  Used Avail Use%</p>
+                    <p class="terminal-muted">/dev/sda1        80G   24G   52G  32%</p>
+                    <p class="terminal-muted">/dev/sdb1       200G   60G  130G  32%</p>
+                    <p><span class="terminal-green">root@linux</span>:~# lsblk</p>
+                    <p class="terminal-muted">NAME   SIZE TYPE MOUNTPOINT</p>
+                    <p class="terminal-muted">sda     80G disk</p>
+                    <p><span class="terminal-green">root@linux</span>:~# <span class="cursor">▋</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container" id="storage-details">
+            <div class="section-heading">
+                <span class="eyebrow">STORAGE OVERVIEW</span>
+                <h2>Inside your <span class="accent">disks.</span></h2>
+                <p>Understand the important components of Linux storage.</p>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card">
+                    <i data-lucide="hard-drive"></i>
+                    <h3>Disk capacity</h3>
+                    <p>Total capacity available on a storage device or filesystem.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="database"></i>
+                    <h3>Used space</h3>
+                    <p>Storage currently occupied by files and filesystem data.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="circle-check"></i>
+                    <h3>Available space</h3>
+                    <p>Space available for additional files on a filesystem.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="layers"></i>
+                    <h3>Partitions</h3>
+                    <p>Logical divisions of a physical storage device.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="folder"></i>
+                    <h3>Filesystems</h3>
+                    <p>Structures used by Linux to organize and manage stored data.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="zap"></i>
+                    <h3>NVMe & SSD</h3>
+                    <p>Modern storage technologies designed for fast data access.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">STORAGE COMMANDS</span>
+                <h2>Inspect your <span class="accent">disks.</span></h2>
+                <p>Useful commands for checking storage from your Linux terminal.</p>
+            </div>
+
+            <div class="command-list">
+                <article class="command-card">
+                    <div>
+                        <h3>Filesystem usage</h3>
+                        <p>Display total, used and available filesystem space.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>df -h</code>
+                        <button class="copy-button" data-copy="df -h" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Disk usage by directory</h3>
+                        <p>Show the size of files and directories in the current location.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>du -sh *</code>
+                        <button class="copy-button" data-copy="du -sh *" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Block devices</h3>
+                        <p>List disks, partitions and their mount points.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>lsblk</code>
+                        <button class="copy-button" data-copy="lsblk" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Partition information</h3>
+                        <p>Display partition table information for available disks.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>sudo fdisk -l</code>
+                        <button class="copy-button" data-copy="sudo fdisk -l" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Filesystem types</h3>
+                        <p>Show mounted filesystems and their types.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>df -Th</code>
+                        <button class="copy-button" data-copy="df -Th" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Mount information</h3>
+                        <p>Display currently mounted filesystems.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>findmnt</code>
+                        <button class="copy-button" data-copy="findmnt" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">STORAGE TECHNOLOGY</span>
+                <h2>Know your <span class="accent">hardware.</span></h2>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card">
+                    <i data-lucide="disc"></i>
+                    <h3>HDD</h3>
+                    <p>Traditional mechanical storage using rotating magnetic disks.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="zap"></i>
+                    <h3>SATA SSD</h3>
+                    <p>Solid-state storage using the SATA interface.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="rocket"></i>
+                    <h3>NVMe SSD</h3>
+                    <p>High-performance solid-state storage using the NVMe protocol.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="troubleshooting-list">
+                <article class="trouble-item">
+                    <h3><i data-lucide="info"></i> Important note about VPS storage</h3>
+                    <p>
+                        On a VPS or container, Linux may show virtual disks,
+                        mounted volumes or storage limits assigned by the hosting
+                        provider. The displayed capacity may not represent the
+                        physical capacity of the host machine.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="docs-box">
+                <div>
+                    <span class="eyebrow">NEXT COMPONENT</span>
+                    <h2>Explore system information.</h2>
+                    <p>Discover your operating system, hostname, kernel and uptime.</p>
+                </div>
+                <a href="system.html" class="button-primary">
+                    Explore system <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+                <span>HFX<span class="accent">System</span></span>
+            </a>
+            <p>Know your system. Own your terminal.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="year"></span> HFXSystem. Built for Linux.
+        </p>
+    </footer>
+
+    <div class="copy-toast" id="copyToast">Command copied!</div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(button => {
+            button.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(button.dataset.copy);
+
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Command copied!";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                } catch (error) {
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Clipboard unavailable";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                }
+            });
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
