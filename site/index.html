@@ -2,172 +2,1272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b16">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b09">
+<meta name="description" content="HFXSystem - A modern Linux system information tool by HyperForgeX.">
+<title>HFXSystem — Linux System Intelligence</title>
 
-    <title>HFXSystem | HyperForgeX😔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+:root {
+  --bg: #070b09;
+  --panel: #0c120f;
+  --panel2: #101914;
+  --green: #39ff88;
+  --green2: #19cf69;
+  --text: #edf8f0;
+  --muted: #829188;
+  --border: rgba(255,255,255,.075);
+  --mono: 'JetBrains Mono', monospace;
+  --font: 'Inter', sans-serif;
+}
 
-        body {
-            background: #080b16;
-            color: #e5e7eb;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
+* { margin:0; padding:0; box-sizing:border-box; }
 
-        header {
-            padding: 25px 8%;
-            border-bottom: 1px solid #1e293b;
-        }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
 
-        .brand {
-            color: #22d3ee;
-            font-size: 24px;
-            font-weight: bold;
-        }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  overflow-x:hidden;
+}
 
-        main {
-            max-width: 850px;
-            margin: 100px auto;
-            padding: 25px;
-            text-align: center;
-        }
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(57,255,136,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(57,255,136,.025) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
 
-        h1 {
-            color: #22d3ee;
-            font-size: clamp(42px, 8vw, 72px);
-            margin-bottom: 15px;
-        }
+a { color:inherit; text-decoration:none; }
+button { font-family:inherit; cursor:pointer; }
 
-        .subtitle {
-            color: #94a3b8;
-            font-size: 18px;
-            line-height: 1.7;
-        }
+::selection { background:var(--green); color:#000; }
 
-        .terminal {
-            background: #111827;
-            border: 1px solid #263449;
-            border-radius: 12px;
-            padding: 25px;
-            margin: 35px 0;
-            text-align: left;
-            overflow-x: auto;
-        }
+/* NAVBAR */
 
-        .terminal p {
-            color: #22d3ee;
-            margin-bottom: 15px;
-        }
+nav {
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  background:rgba(7,11,9,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
 
-        code {
-            color: #a5f3fc;
-            font-family: monospace;
-            line-height: 2;
-            white-space: nowrap;
-        }
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  font-size:21px;
+  letter-spacing:-1px;
+}
 
-        .button {
-            display: inline-block;
-            background: #0891b2;
-            color: white;
-            text-decoration: none;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin: 8px;
-        }
+.logo-icon {
+  height:38px;
+  width:38px;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  border:1px solid rgba(57,255,136,.4);
+  border-radius:11px;
+  background:rgba(57,255,136,.08);
+  font-family:var(--mono);
+  font-size:15px;
+}
 
-        .button:hover {
-            background: #0e7490;
-        }
+.logo span { color:var(--green); }
 
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin-top: 55px;
-        }
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
 
-        .feature {
-            background: #111827;
-            border: 1px solid #263449;
-            border-radius: 10px;
-            padding: 22px;
-            color: #cbd5e1;
-        }
+.nav-links a {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #64748b;
-            border-top: 1px solid #1e293b;
-            margin-top: 80px;
-        }
-    </style>
+.nav-links a:hover,
+.nav-links a.active { color:var(--green); }
+
+.nav-cta {
+  padding:11px 17px;
+  border:1px solid rgba(57,255,136,.35);
+  color:var(--green);
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.menu-btn {
+  display:none;
+  color:var(--green);
+  background:none;
+  border:0;
+  font-size:25px;
+}
+
+/* COMMON */
+
+section { padding:105px 8%; }
+
+.container { max-width:1200px; margin:auto; }
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 13px;
+  border:1px solid rgba(57,255,136,.2);
+  border-radius:30px;
+  color:var(--green);
+  background:rgba(57,255,136,.055);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.section-title {
+  font-size:clamp(30px,5vw,49px);
+  letter-spacing:-2px;
+  font-weight:900;
+  margin:20px 0 14px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  max-width:650px;
+}
+
+.green { color:var(--green); }
+
+/* HERO */
+
+.hero {
+  min-height:690px;
+  display:flex;
+  align-items:center;
+  padding-top:90px;
+  padding-bottom:90px;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+
+.hero h1 {
+  font-size:clamp(46px,7vw,82px);
+  line-height:1.03;
+  letter-spacing:-5px;
+  font-weight:900;
+  margin:25px 0;
+}
+
+.hero h1 span {
+  color:var(--green);
+  text-shadow:0 0 35px rgba(57,255,136,.2);
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:520px;
+  line-height:1.9;
+  font-size:15px;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:35px;
+}
+
+.btn {
+  padding:15px 21px;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-size:13px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.btn-primary {
+  background:var(--green);
+  color:#041009;
+  box-shadow:0 0 25px rgba(57,255,136,.13);
+}
+
+.btn-primary:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 35px rgba(57,255,136,.35);
+}
+
+.btn-outline {
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--panel);
+}
+
+.btn-outline:hover {
+  border-color:var(--green);
+  color:var(--green);
+}
+
+/* TERMINAL */
+
+.terminal {
+  background:#080e0b;
+  border:1px solid rgba(57,255,136,.2);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 25px 100px rgba(0,0,0,.4),0 0 60px rgba(57,255,136,.04);
+  transform:perspective(1000px) rotateY(-3deg);
+}
+
+.terminal-head {
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 17px;
+  background:#101812;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+  color:var(--muted);
+  font-family:var(--mono);
+}
+
+.terminal-dots { display:flex; gap:6px; }
+.terminal-dots i { width:8px;height:8px;border-radius:50%;background:#3bff89; }
+.terminal-dots i:nth-child(2) { background:#eabf48; }
+.terminal-dots i:nth-child(3) { background:#f36c6c; }
+
+.terminal-body {
+  padding:27px 23px;
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:2.1;
+  min-height:290px;
+}
+
+.terminal-body .prompt { color:var(--green); }
+.terminal-body .dim { color:#788b7e; }
+.terminal-body .value { color:#d8fce5; }
+.terminal-body .ascii {
+  color:var(--green);
+  white-space:pre;
+  font-size:10px;
+  line-height:1.3;
+  font-weight:bold;
+}
+
+.terminal-footer {
+  padding:12px 20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:10px;
+  font-family:var(--mono);
+}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:rgba(255,255,255,.015);
+  margin-top:65px;
+}
+
+.stat {
+  padding:26px;
+  border-right:1px solid var(--border);
+}
+
+.stat:last-child { border:0; }
+
+.stat strong {
+  display:block;
+  color:var(--green);
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.stat small { color:var(--muted); font-size:11px; }
+
+/* FEATURES */
+
+.features-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:45px;
+}
+
+.feature {
+  background:linear-gradient(145deg,#101914,#0a100d);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:28px;
+  transition:.3s;
+}
+
+.feature:hover {
+  border-color:rgba(57,255,136,.4);
+  transform:translateY(-5px);
+}
+
+.feature-icon {
+  width:45px;height:45px;
+  display:grid;place-items:center;
+  color:var(--green);
+  background:rgba(57,255,136,.08);
+  border:1px solid rgba(57,255,136,.16);
+  border-radius:10px;
+  margin-bottom:23px;
+}
+
+.feature h3 { font-size:16px; margin-bottom:12px; }
+.feature p { color:var(--muted); font-size:12px; line-height:1.9; }
+
+/* INSTALLATION */
+
+.install-box {
+  margin-top:42px;
+  padding:30px;
+  border:1px solid rgba(57,255,136,.18);
+  border-radius:15px;
+  background:linear-gradient(140deg,#0d1711,#090e0b);
+}
+
+.install-step {
+  display:flex;
+  gap:16px;
+  margin-bottom:25px;
+  align-items:flex-start;
+}
+
+.step-num {
+  width:32px;height:32px;
+  flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:rgba(57,255,136,.1);
+  color:var(--green);
+  font-family:var(--mono);
+  font-size:12px;
+}
+
+.step-content { flex:1; min-width:0; }
+
+.step-content h3 { font-size:14px; margin:5px 0 12px; }
+.step-content p { color:var(--muted); font-size:12px; line-height:1.8; margin-bottom:12px; }
+
+.code-line {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#050a07;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:13px 15px;
+  min-width:0;
+}
+
+.code-line code {
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--green);
+  overflow-wrap:anywhere;
+}
+
+.copy-btn {
+  flex-shrink:0;
+  padding:8px 11px;
+  border-radius:6px;
+  background:rgba(57,255,136,.09);
+  border:1px solid rgba(57,255,136,.18);
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+}
+
+.copy-btn:hover { background:var(--green); color:#000; }
+
+/* COMMAND LIBRARY */
+
+.command-toolbar {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:35px 0 20px;
+}
+
+.search {
+  flex:1;
+  min-width:200px;
+  padding:13px 15px;
+  color:var(--text);
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:8px;
+  outline:none;
+  font-family:var(--font);
+}
+
+.search:focus { border-color:var(--green); }
+
+.filters {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.filter {
+  padding:11px 14px;
+  border:1px solid var(--border);
+  color:var(--muted);
+  background:var(--panel);
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.filter.active,.filter:hover {
+  color:var(--green);
+  border-color:rgba(57,255,136,.4);
+  background:rgba(57,255,136,.06);
+}
+
+.command-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.command-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  transition:.2s;
+}
+
+.command-card:hover { border-color:rgba(57,255,136,.3); }
+
+.command-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.command-info strong { font-size:12px; }
+.command-info span { color:var(--muted); font-size:10px; }
+
+.command-code {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+  background:#050907;
+  border-radius:7px;
+}
+
+.command-code code {
+  color:var(--green);
+  font-family:var(--mono);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.command-code button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  padding:4px;
+}
+
+.command-code button:hover { color:var(--green); }
+
+.no-results {
+  display:none;
+  color:var(--muted);
+  padding:30px;
+  text-align:center;
+}
+
+/* DOCS */
+
+.docs-grid {
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:30px;
+  margin-top:40px;
+}
+
+.docs-menu {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  height:max-content;
+}
+
+.docs-menu a {
+  display:block;
+  padding:12px;
+  font-size:12px;
+  color:var(--muted);
+  border-radius:7px;
+}
+
+.docs-menu a:hover {
+  background:rgba(57,255,136,.07);
+  color:var(--green);
+}
+
+.docs-content {
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+}
+
+.docs-content h3 { font-size:20px; margin-bottom:14px; }
+.docs-content h4 { font-size:14px; margin:24px 0 10px; }
+.docs-content p,.docs-content li {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+.docs-content ul { padding-left:20px; }
+
+/* FOOTER */
+
+footer {
+  padding:45px 8%;
+  border-top:1px solid var(--border);
+  background:#080d0a;
+}
+
+.footer-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+footer p { color:var(--muted); font-size:11px; line-height:2; }
+
+.footer-links { display:flex; gap:20px; }
+.footer-links a { color:var(--muted); font-size:11px; }
+.footer-links a:hover { color:var(--green); }
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  padding:13px 20px;
+  background:var(--green);
+  color:#031009;
+  font-size:12px;
+  font-weight:800;
+  border-radius:9px;
+  transition:.3s;
+  z-index:999;
+}
+
+.toast.show { transform:translate(-50%,0); }
+
+@media(max-width:900px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .terminal { max-width:650px; transform:none; }
+  .features-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+  nav { padding:0 5%; }
+  .menu-btn { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#0a110d;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:stretch;
+    gap:18px;
+  }
+  .nav-links.open { display:flex; }
+  .nav-cta { display:block; text-align:center; }
+  section { padding:75px 6%; }
+  .hero { padding-top:75px; min-height:auto; }
+  .hero h1 { letter-spacing:-3px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .stat:nth-child(2) { border-right:0; }
+  .stat:nth-child(1),.stat:nth-child(2) { border-bottom:1px solid var(--border); }
+  .features-grid,.command-grid { grid-template-columns:1fr; }
+  .docs-grid { grid-template-columns:1fr; }
+  .install-box { padding:20px 14px; }
+  .footer-inner { flex-direction:column; align-items:flex-start; }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="brand">HFXSystem</div>
-</header>
+<!-- NAVIGATION -->
 
-<main>
+<nav>
+  <a href="#home" class="logo">
+    <div class="logo-icon">HFX</div>
+    HFX<span>System</span>
+  </a>
 
-    <h1>HFXSystem</h1>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+    ☰
+  </button>
 
-    <p class="subtitle">
-        A neon-themed Linux system information utility.
-        <br>
-        Built with C++ by HyperForgeX.
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#features" onclick="closeMenu()">Features</a>
+    <a href="#install" onclick="closeMenu()">Installation</a>
+    <a href="#commands" onclick="closeMenu()">Commands</a>
+    <a href="#docs" onclick="closeMenu()">Documentation</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#install" class="nav-cta" onclick="closeMenu()">Get Started ↗</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-grid">
+  <div>
+    <div class="tag"><i class="dot"></i> LINUX SYSTEM INTELLIGENCE</div>
+
+    <h1>
+      KNOW YOUR<br>
+      SYSTEM.<br>
+      <span>OWN YOUR</span><br>
+      LINUX.
+    </h1>
+
+    <p>
+      Meet HFXSystem. A lightweight, terminal-based Linux system
+      information utility designed to bring your machine's
+      information together in one clean interface.
     </p>
 
-    <div class="terminal">
-        <p>Install HFXSystem</p>
+    <div class="hero-buttons">
+      <a href="#install" class="btn btn-primary">
+        <i data-lucide="download"></i> Install HFXSystem
+      </a>
+      <a href="#features" class="btn btn-outline">
+        Explore Features →
+      </a>
+    </div>
+  </div>
 
-        <code>
-            curl -fsSLO https://hyperstudiosx.github.io/hfxsystem/install.sh
-            <br>
-            less install.sh
-            <br>
-            sudo bash install.sh
-        </code>
+  <div class="terminal">
+    <div class="terminal-head">
+      <span>root@hfxsystem:~</span>
+      <div class="terminal-dots"><i></i><i></i><i></i></div>
     </div>
 
-    <a class="button"
-       href="https://github.com/HyperStudiosX/hfxsystem">
-       View on GitHub
-    </a>
+    <div class="terminal-body">
+      <div class="ascii">
+ _   _ _____  __  __
+| | | |  ___| \ \/ /
+| |_| | |_     \  /
+|  _  |  _|    /  \
+|_| |_|_|     /_/\_\
+      </div>
+      <br>
+      <span class="prompt">root@linux:~#</span> hfxsystem
+      <br><br>
+      <span class="value">HFXSystem</span> <span class="dim">v1.0</span>
+      <br>
+      <span class="dim">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+      <br>
+      <span class="prompt">OS</span>       <span class="value">Ubuntu / Debian</span>
+      <br>
+      <span class="prompt">Kernel</span>   <span class="value">Linux x86_64</span>
+      <br>
+      <span class="prompt">CPU</span>      <span class="value">System Processor</span>
+      <br>
+      <span class="prompt">Memory</span>   <span class="value">System RAM</span>
+      <br>
+      <span class="prompt">Storage</span>  <span class="value">Disk Information</span>
+      <br>
+      <span class="prompt">Uptime</span>   <span class="value">System Runtime</span>
+      <br>
+      <span class="dim">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+      <br>
+      <span class="prompt">root@linux:~#</span> <span class="green">_</span>
+    </div>
 
-    <a class="button"
-       href="install.sh">
-       Installer Script
-    </a>
+    <div class="terminal-footer">
+      ● TERMINAL PREVIEW &nbsp; | &nbsp; HFXSYSTEM
+    </div>
+  </div>
+</div>
 
-    <section class="features">
+<div class="stats">
+  <div class="stat">
+    <strong>01</strong>
+    <small>Lightweight Utility</small>
+  </div>
+  <div class="stat">
+    <strong>CLI</strong>
+    <small>Terminal Based</small>
+  </div>
+  <div class="stat">
+    <strong>Linux</strong>
+    <small>Linux Focused</small>
+  </div>
+  <div class="stat">
+    <strong>HFX</strong>
+    <small>HyperForgeX Project</small>
+  </div>
+</div>
 
-        <div class="feature">System Information</div>
-        <div class="feature">CPU & GPU Detection</div>
-        <div class="feature">RAM & Disk Usage</div>
-        <div class="feature">Network Information</div>
-        <div class="feature">Neon Terminal Colors</div>
-        <div class="feature">Custom HFX ASCII Logo</div>
+</div>
+</section>
 
-    </section>
+<!-- FEATURES -->
 
-</main>
+<section id="features">
+<div class="container">
+
+<div class="tag">01 / FEATURES</div>
+<h2 class="section-title">Built for <span class="green">Linux.</span></h2>
+<p class="section-desc">
+A simple way to explore your system information without
+having to remember dozens of different commands.
+</p>
+
+<div class="features-grid">
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="cpu"></i></div>
+  <h3>CPU Information</h3>
+  <p>Explore processor details, architecture, cores and system CPU information.</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="memory-stick"></i></div>
+  <h3>Memory Overview</h3>
+  <p>View memory usage, total RAM and available memory information.</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="hard-drive"></i></div>
+  <h3>Storage Information</h3>
+  <p>Understand your disk capacity, used space and available storage.</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="monitor"></i></div>
+  <h3>Operating System</h3>
+  <p>Get Linux distribution, kernel and architecture information.</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="network"></i></div>
+  <h3>Network Details</h3>
+  <p>Explore available network interfaces and IP information.</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="terminal"></i></div>
+  <h3>Terminal First</h3>
+  <p>Designed for command-line workflows and Linux environments.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- INSTALLATION -->
+
+<section id="install">
+<div class="container">
+
+<div class="tag">02 / INSTALLATION</div>
+<h2 class="section-title">Get started with <span class="green">HFXSystem.</span></h2>
+<p class="section-desc">
+Install the package on a supported Debian or Ubuntu system
+using the APT package manager.
+</p>
+
+<div class="install-box">
+
+<div class="install-step">
+  <div class="step-num">01</div>
+  <div class="step-content">
+    <h3>Update package lists</h3>
+    <p>Refresh your system's package information.</p>
+    <div class="code-line">
+      <code>apt update</code>
+      <button class="copy-btn" onclick="copyText('apt update')">COPY</button>
+    </div>
+  </div>
+</div>
+
+<div class="install-step">
+  <div class="step-num">02</div>
+  <div class="step-content">
+    <h3>Install HFXSystem</h3>
+    <p>Install the HFXSystem package from its configured APT repository.</p>
+    <div class="code-line">
+      <code>apt install hfxsystem</code>
+      <button class="copy-btn" onclick="copyText('apt install hfxsystem')">COPY</button>
+    </div>
+  </div>
+</div>
+
+<div class="install-step">
+  <div class="step-num">03</div>
+  <div class="step-content">
+    <h3>Launch HFXSystem</h3>
+    <p>Run the utility from your terminal.</p>
+    <div class="code-line">
+      <code>hfxsystem</code>
+      <button class="copy-btn" onclick="copyText('hfxsystem')">COPY</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<p style="color:var(--muted);font-size:11px;line-height:1.9;margin-top:17px;">
+Note: The installation command requires the HFXSystem APT repository
+to be configured on your machine. The website does not configure that
+repository automatically.
+</p>
+
+</div>
+</section>
+
+<!-- COMMANDS -->
+
+<section id="commands">
+<div class="container">
+
+<div class="tag">03 / COMMAND LIBRARY</div>
+<h2 class="section-title">Linux <span class="green">Command Center.</span></h2>
+<p class="section-desc">
+Your quick reference for essential Linux commands.
+Search, explore and copy commands instantly.
+</p>
+
+<div class="command-toolbar">
+  <input type="text" id="search" class="search"
+  placeholder="Search commands... (e.g. memory, disk, CPU)"
+  oninput="renderCommands()">
+
+  <div class="filters">
+    <button class="filter active" data-category="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter" data-category="system" onclick="setFilter('system',this)">System</button>
+    <button class="filter" data-category="cpu" onclick="setFilter('cpu',this)">CPU</button>
+    <button class="filter" data-category="memory" onclick="setFilter('memory',this)">Memory</button>
+    <button class="filter" data-category="storage" onclick="setFilter('storage',this)">Storage</button>
+    <button class="filter" data-category="network" onclick="setFilter('network',this)">Network</button>
+    <button class="filter" data-category="process" onclick="setFilter('process',this)">Processes</button>
+  </div>
+</div>
+
+<div class="command-grid" id="commandGrid"></div>
+<div class="no-results" id="noResults">No matching commands found.</div>
+
+</div>
+</section>
+
+<!-- DOCUMENTATION -->
+
+<section id="docs">
+<div class="container">
+
+<div class="tag">04 / DOCUMENTATION</div>
+<h2 class="section-title">Explore the <span class="green">Documentation.</span></h2>
+<p class="section-desc">
+Everything you need to get familiar with HFXSystem and Linux.
+</p>
+
+<div class="docs-grid">
+
+<div class="docs-menu">
+  <a href="#doc-intro">Introduction</a>
+  <a href="#doc-install">Installation</a>
+  <a href="#doc-usage">Basic Usage</a>
+  <a href="#doc-requirements">Requirements</a>
+  <a href="#doc-commands">Linux Commands</a>
+  <a href="#doc-support">Support</a>
+</div>
+
+<div class="docs-content">
+
+<div id="doc-intro">
+<h3>Introduction</h3>
+<p>
+HFXSystem is a Linux system information utility developed
+under the HyperForgeX project. It aims to present useful
+machine information through a terminal interface.
+</p>
+</div>
+
+<div id="doc-install">
+<h4>Installation</h4>
+<p>
+Update APT package lists, ensure the HFXSystem repository
+is configured, and install the package.
+</p>
+<div class="code-line">
+<code>apt update && apt install hfxsystem</code>
+<button class="copy-btn" onclick="copyText('apt update && apt install hfxsystem')">COPY</button>
+</div>
+</div>
+
+<div id="doc-usage">
+<h4>Basic Usage</h4>
+<p>After installation, launch the application using:</p>
+<div class="code-line">
+<code>hfxsystem</code>
+<button class="copy-btn" onclick="copyText('hfxsystem')">COPY</button>
+</div>
+</div>
+
+<div id="doc-requirements">
+<h4>Requirements</h4>
+<ul>
+<li>A supported Linux distribution.</li>
+<li>Debian-based package manager for APT installation.</li>
+<li>Required package dependencies.</li>
+<li>Terminal access.</li>
+</ul>
+</div>
+
+<div id="doc-commands">
+<h4>Linux Commands</h4>
+<p>
+The Command Center includes common system administration
+and diagnostic commands for CPU, RAM, disk, network and more.
+</p>
+</div>
+
+<div id="doc-support">
+<h4>Support & Development</h4>
+<p>
+For source code, issues and development updates,
+visit the HFXSystem GitHub repository.
+</p>
+<a class="btn btn-outline" style="margin-top:15px;"
+href="https://github.com/HyperStudiosX/hfxsystem"
+target="_blank" rel="noopener">
+<i data-lucide="github"></i> GitHub Repository
+</a>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="tag">05 / ABOUT HFXSYSTEM</div>
+<h2 class="section-title">Made by <span class="green">HyperForgeX.</span></h2>
+
+<p class="section-desc">
+HFXSystem is a project focused on bringing a clean,
+modern and convenient system information experience
+to Linux users. Built with a passion for technology,
+Linux and open-source development.
+</p>
+
+<div class="features-grid" style="margin-top:35px;">
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="code-2"></i></div>
+  <h3>Developer</h3>
+  <p>HyperForgeX</p>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="github"></i></div>
+  <h3>Open Source</h3>
+  <p>Explore the source code and project development.</p>
+  <a href="https://github.com/HyperStudiosX/hfxsystem"
+  target="_blank" rel="noopener"
+  style="display:inline-block;color:var(--green);font-size:12px;margin-top:15px;">
+  View Repository ↗
+  </a>
+</div>
+
+<div class="feature">
+  <div class="feature-icon"><i data-lucide="terminal"></i></div>
+  <h3>HFXSystem</h3>
+  <p>Linux System Information Utility.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
 
 <footer>
-    HFXSystem © 2026 · HyperForgeX
+<div class="footer-inner">
+
+<div>
+  <a href="#home" class="logo">
+    <div class="logo-icon">HFX</div>
+    HFX<span>System</span>
+  </a>
+  <p style="margin-top:12px;">
+    Linux System Intelligence.<br>
+    Developed by HyperForgeX.
+  </p>
+</div>
+
+<div class="footer-links">
+  <a href="#home">Home</a>
+  <a href="#install">Install</a>
+  <a href="#commands">Commands</a>
+  <a href="#docs">Docs</a>
+  <a href="https://github.com/HyperStudiosX/hfxsystem"
+  target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+
+</div>
+
+<p style="text-align:center;margin-top:35px;">
+© <span id="year"></span> HyperForgeX. HFXSystem Project.
+</p>
 </footer>
+
+<div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// COPY FUNCTION
+
+let toastTimer;
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const success = document.execCommand('copy');
+      area.remove();
+      if (!success) throw new Error('Copy failed');
+    }
+
+    const toast = document.getElementById('toast');
+    toast.textContent = '✓ Copied: ' + text;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  } catch (error) {
+    const toast = document.getElementById('toast');
+    toast.textContent = 'Copy unavailable. Select the command manually.';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+}
+
+// COMMAND DATABASE
+
+const commands = [
+
+{category:'system',name:'Operating System',cmd:'cat /etc/os-release',desc:'Show Linux distribution details.'},
+{category:'system',name:'Kernel Information',cmd:'uname -a',desc:'Display kernel and architecture information.'},
+{category:'system',name:'System Uptime',cmd:'uptime',desc:'Show how long the system has been running.'},
+{category:'system',name:'Hostname',cmd:'hostnamectl',desc:'Display hostname and machine information.'},
+{category:'system',name:'Current Date',cmd:'date',desc:'Display current date and time.'},
+{category:'system',name:'Logged In Users',cmd:'who',desc:'Show currently logged-in users.'},
+{category:'system',name:'Current User',cmd:'whoami',desc:'Display current username.'},
+{category:'system',name:'System Architecture',cmd:'uname -m',desc:'Display machine architecture.'},
+
+{category:'cpu',name:'CPU Information',cmd:'lscpu',desc:'Show processor information.'},
+{category:'cpu',name:'CPU Details',cmd:'cat /proc/cpuinfo',desc:'Display CPU information from procfs.'},
+{category:'cpu',name:'CPU Usage',cmd:'top',desc:'Monitor processes and CPU usage.'},
+{category:'cpu',name:'Hardware Details',cmd:'lshw -short',desc:'Display a hardware summary. Requires lshw.'},
+
+{category:'memory',name:'RAM Usage',cmd:'free -h',desc:'Display RAM and swap usage.'},
+{category:'memory',name:'Memory Details',cmd:'cat /proc/meminfo',desc:'Display detailed memory information.'},
+{category:'memory',name:'Memory Monitoring',cmd:'vmstat',desc:'Display virtual memory statistics.'},
+
+{category:'storage',name:'Disk Usage',cmd:'df -h',desc:'Show filesystem disk usage.'},
+{category:'storage',name:'Directory Size',cmd:'du -sh *',desc:'Display sizes of items in the current directory.'},
+{category:'storage',name:'Block Devices',cmd:'lsblk',desc:'List block devices and partitions.'},
+{category:'storage',name:'Disk Partitions',cmd:'sudo fdisk -l',desc:'List disk partition tables. Requires privileges.'},
+{category:'storage',name:'Mounted Filesystems',cmd:'findmnt',desc:'Show mounted filesystems.'},
+
+{category:'network',name:'IP Addresses',cmd:'ip addr',desc:'Display network interfaces and addresses.'},
+{category:'network',name:'Network Routes',cmd:'ip route',desc:'Display routing table.'},
+{category:'network',name:'Network Connections',cmd:'ss -tuln',desc:'List listening TCP and UDP sockets.'},
+{category:'network',name:'DNS Information',cmd:'cat /etc/resolv.conf',desc:'Show DNS resolver configuration.'},
+{category:'network',name:'Network Statistics',cmd:'ip -s link',desc:'Show interface traffic statistics.'},
+{category:'network',name:'Public IP',cmd:'curl https://api.ipify.org',desc:'Query an external public IP service.'},
+
+{category:'process',name:'Running Processes',cmd:'ps aux',desc:'List running processes.'},
+{category:'process',name:'Process Monitor',cmd:'top',desc:'Interactive process monitoring.'},
+{category:'process',name:'Process Tree',cmd:'pstree',desc:'Display process hierarchy. Requires pstree.'},
+{category:'process',name:'Memory Processes',cmd:'ps aux --sort=-%mem | head',desc:'Show processes using the most memory.'},
+{category:'process',name:'CPU Processes',cmd:'ps aux --sort=-%cpu | head',desc:'Show processes using the most CPU.'},
+
+{category:'system',name:'Installed Packages',cmd:'apt list --installed',desc:'List installed APT packages.'},
+{category:'system',name:'APT Update',cmd:'sudo apt update',desc:'Refresh package information.'},
+{category:'system',name:'Disk Inodes',cmd:'df -i',desc:'Show inode usage.'},
+{category:'system',name:'Environment Variables',cmd:'printenv',desc:'Display environment variables.'}
+
+];
+
+let currentFilter = 'all';
+
+function setFilter(category,button) {
+  currentFilter = category;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  renderCommands();
+}
+
+function renderCommands() {
+  const query = document.getElementById('search').value.toLowerCase();
+
+  const filtered = commands.filter(item => {
+    const matchesCategory =
+      currentFilter === 'all' || item.category === currentFilter;
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(query) ||
+      item.cmd.toLowerCase().includes(query) ||
+      item.desc.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const grid = document.getElementById('commandGrid');
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="command-card">
+      <div class="command-info">
+        <strong>${escapeHTML(item.name)}</strong>
+        <span>${escapeHTML(item.category.toUpperCase())}</span>
+      </div>
+      <p style="color:var(--muted);font-size:11px;margin-bottom:12px;">
+        ${escapeHTML(item.desc)}
+      </p>
+      <div class="command-code">
+        <code>${escapeHTML(item.cmd)}</code>
+        <button title="Copy command"
+          onclick="copyText(${JSON.stringify(item.cmd)})">
+          <i data-lucide="copy" style="width:15px;height:15px;"></i>
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('noResults').style.display =
+    filtered.length ? 'none' : 'block';
+
+  lucide.createIcons();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+// INITIALIZE
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+renderCommands();
+
+lucide.createIcons();
+
+</script>
 
 </body>
 </html>
