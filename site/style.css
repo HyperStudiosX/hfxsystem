@@ -211,6 +211,13 @@ body::before {
     white-space: nowrap;
 }
 
+.site-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+}
+
 .logo-icon {
     width: 37px;
     height: 37px;
@@ -2047,4 +2054,21 @@ select:focus-visible, textarea:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
+}
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("YOUR-IMAGE.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(75vw, 900px);
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: -1;
 }
