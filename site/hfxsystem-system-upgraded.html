@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050a07">
+    <title>System Information | HFXSystem</title>
+    <meta name="description" content="Explore Linux operating system, kernel, hostname, uptime and hardware information.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="glow"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" focusable="false"><path d="M8 8h8v12h16V8h8v32h-8V28H16v12H8z" fill="currentColor"/><path d="M20 8h8v32h-8z" fill="currentColor" opacity=".32"/></svg></span>
+            <span>HFX<span class="accent">System</span></span>
+        </a>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    SYSTEM INTELLIGENCE
+                </div>
+
+                <h1>Know your <span class="accent">system.</span></h1>
+
+                <p class="hero-description">
+                    Discover your Linux distribution, kernel version,
+                    hostname, uptime, architecture and hardware environment.
+                </p>
+
+                <a href="#system-details" class="button-primary">
+                    Explore system <i data-lucide="arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>system-info</span>
+                    <span class="terminal-status">ONLINE</span>
+                </div>
+
+                <div class="terminal-content">
+                    <p><span class="terminal-green">root@linux</span>:~# uname -a</p>
+                    <p class="terminal-muted">Linux server 6.x.x x86_64 GNU/Linux</p>
+                    <p><span class="terminal-green">root@linux</span>:~# hostnamectl</p>
+                    <p class="terminal-muted">Static hostname: server</p>
+                    <p class="terminal-muted">Operating System: Ubuntu Linux</p>
+                    <p class="terminal-muted">Architecture: x86-64</p>
+                    <p><span class="terminal-green">root@linux</span>:~# <span class="cursor">▋</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container" id="system-details">
+            <div class="section-heading">
+                <span class="eyebrow">SYSTEM OVERVIEW</span>
+                <h2>Know what's <span class="accent">running.</span></h2>
+                <p>Important details that help identify your Linux environment.</p>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card">
+                    <i data-lucide="monitor"></i>
+                    <h3>Operating system</h3>
+                    <p>Identifies your Linux distribution and release version.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="terminal"></i>
+                    <h3>Kernel</h3>
+                    <p>Displays the Linux kernel version currently running.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="server"></i>
+                    <h3>Hostname</h3>
+                    <p>The configured name used to identify your machine.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="clock"></i>
+                    <h3>Uptime</h3>
+                    <p>Shows how long the system has been running.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="cpu"></i>
+                    <h3>Architecture</h3>
+                    <p>Identifies the system architecture, such as x86_64 or ARM64.</p>
+                </article>
+
+                <article class="overview-card">
+                    <i data-lucide="calendar-clock"></i>
+                    <h3>System time</h3>
+                    <p>Displays the current system date, time and timezone.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">SYSTEM COMMANDS</span>
+                <h2>Inspect your <span class="accent">environment.</span></h2>
+                <p>Copy these commands and run them in your Linux terminal.</p>
+            </div>
+
+            <div class="command-list">
+                <article class="command-card">
+                    <div>
+                        <h3>Complete kernel information</h3>
+                        <p>Display kernel name, version and architecture.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>uname -a</code>
+                        <button class="copy-button" data-copy="uname -a" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Operating system details</h3>
+                        <p>Display Linux distribution and version information.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>cat /etc/os-release</code>
+                        <button class="copy-button" data-copy="cat /etc/os-release" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Hostname and system details</h3>
+                        <p>Display configured hostname and operating system information.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>hostnamectl</code>
+                        <button class="copy-button" data-copy="hostnamectl" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>System uptime</h3>
+                        <p>Show how long the machine has been running.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>uptime -p</code>
+                        <button class="copy-button" data-copy="uptime -p" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Current date and time</h3>
+                        <p>Display the system date, time and timezone.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>timedatectl</code>
+                        <button class="copy-button" data-copy="timedatectl" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+
+                <article class="command-card">
+                    <div>
+                        <h3>Hardware information</h3>
+                        <p>Display hardware details when supported and permitted.</p>
+                    </div>
+                    <div class="command-box">
+                        <code>sudo lshw -short</code>
+                        <button class="copy-button" data-copy="sudo lshw -short" aria-label="Copy command"><i data-lucide="copy"></i></button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-heading">
+                <span class="eyebrow">SYSTEM TERMINOLOGY</span>
+                <h2>Understand the <span class="accent">basics.</span></h2>
+            </div>
+
+            <div class="troubleshooting-list">
+                <article class="trouble-item">
+                    <h3><i data-lucide="terminal"></i> Linux kernel</h3>
+                    <p>
+                        The kernel is the core of the operating system. It manages
+                        hardware resources, memory, processes and communication
+                        between software and hardware.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="monitor"></i> Linux distribution</h3>
+                    <p>
+                        A Linux distribution combines the Linux kernel with
+                        system tools, package management and other software.
+                        Ubuntu and Debian are examples.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="server"></i> Hostname</h3>
+                    <p>
+                        A hostname is the configured name of a machine.
+                        It helps identify the system on a network.
+                    </p>
+                </article>
+
+                <article class="trouble-item">
+                    <h3><i data-lucide="clock"></i> Uptime</h3>
+                    <p>
+                        Uptime measures the time elapsed since the system
+                        last started.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="troubleshooting-list">
+                <article class="trouble-item">
+                    <h3><i data-lucide="info"></i> VPS and container environments</h3>
+                    <p>
+                        Some system details may be virtualized or restricted by
+                        your hosting provider. A container may report its own
+                        hostname and resource limits rather than the physical
+                        host's complete hardware information.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="docs-box">
+                <div>
+                    <span class="eyebrow">NEXT COMPONENT</span>
+                    <h2>Explore network information.</h2>
+                    <p>Discover IP addresses, interfaces, connectivity and network details.</p>
+                </div>
+                <a href="network.html" class="button-primary">
+                    Explore network <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" focusable="false"><path d="M8 8h8v12h16V8h8v32h-8V28H16v12H8z" fill="currentColor"/><path d="M20 8h8v32h-8z" fill="currentColor" opacity=".32"/></svg></span>
+                <span>HFX<span class="accent">System</span></span>
+            </a>
+            <p>Know your system. Own your terminal.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html">Commands</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="year"></span> HFXSystem. Built for Linux.
+        </p>
+    </footer>
+
+    <div class="copy-toast" id="copyToast">Command copied!</div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(button => {
+            button.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(button.dataset.copy);
+
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Command copied!";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                } catch (error) {
+                    const toast = document.getElementById("copyToast");
+                    toast.textContent = "Clipboard unavailable";
+                    toast.classList.add("show");
+
+                    setTimeout(() => toast.classList.remove("show"), 1800);
+                }
+            });
+        });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
