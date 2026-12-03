@@ -5,65 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050a07">
     <title>Documentation | HFXSystem</title>
-    <meta name="description" content="Official HFXSystem documentation, installation instructions, Linux commands and troubleshooting.">
+    <meta name="description" content="HFXSystem documentation: requirements, installation, first run, Linux commands, information modules and troubleshooting.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-    <div class="background-grid"></div>
-    <div class="glow"></div>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
 
+    <!-- Navigation -->
     <header class="navbar">
-        <a href="index.html" class="logo">
+        <a href="index.html" class="logo" aria-label="HFXSystem home">
             <span class="logo-icon" aria-hidden="true">
-                <svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                    <path d="M13 15v18m0-9h12m0-9v18m0-9h10m0-9v18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
-                    <path d="m29 15 6 9-6 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
-                </svg>
+                <img src="hfxsystem.png" alt="">
             </span>
             <span>HFX<span class="green">System</span></span>
         </a>
 
-        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
-            <i data-lucide="menu"></i>
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-controls="navLinks"
+            aria-expanded="false"
+        >
+            <i data-lucide="menu" aria-hidden="true"></i>
         </button>
 
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="installation.html">Installation</a>
             <a href="commands.html">Commands</a>
-            <a href="documentation.html">Docs</a>
+            <a href="documentation.html" class="active" aria-current="page">Docs</a>
             <a href="about.html">About</a>
         </nav>
 
-        <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer" class="nav-github">
-            <i data-lucide="github"></i> GitHub
+        <a
+            href="https://github.com/HyperStudiosX/hfxsystem"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-github"
+        >
+            <i data-lucide="github" aria-hidden="true"></i>
+            GitHub
         </a>
     </header>
 
     <main class="page-container">
+
+        <!-- Page introduction -->
         <section class="page-hero reveal-element">
             <div class="section-tag">
-                <span class="status-dot"></span>
+                <span class="status-dot" aria-hidden="true"></span>
                 OFFICIAL DOCUMENTATION
             </div>
 
             <h1>HFXSystem <span class="green">Documentation</span></h1>
 
             <p>
-                Everything you need to understand, install and use HFXSystem
-                on supported Linux environments.
+                Learn what HFXSystem does, check the requirements,
+                install it on a supported Linux environment, and
+                explore useful system information commands.
             </p>
         </section>
 
+        <!-- Documentation layout -->
         <section class="docs-layout reveal-element">
-            <aside class="docs-sidebar">
+
+            <!-- Sidebar -->
+            <aside class="docs-sidebar" aria-label="Documentation contents">
                 <span class="sidebar-title">GETTING STARTED</span>
                 <a href="#introduction">Introduction</a>
                 <a href="#requirements">Requirements</a>
@@ -79,37 +95,49 @@
                 <a href="#contribute">Contribute</a>
             </aside>
 
+            <!-- Main documentation -->
             <div class="docs-content">
+
+                <!-- 01 Introduction -->
                 <section id="introduction" class="docs-section">
                     <span class="section-tag">01 / OVERVIEW</span>
                     <h2>Introduction</h2>
 
                     <p>
-                        HFXSystem is a Linux system information utility designed
-                        to display important information about your machine in
-                        a clean, organized terminal interface.
+                        HFXSystem is a Linux system information utility
+                        designed to display useful details about a machine
+                        in a clean, organized terminal interface.
                     </p>
 
                     <p>
-                        It aims to make system details such as CPU, memory,
-                        storage, operating system and network information
-                        easy to understand.
+                        The project focuses on information such as the
+                        operating system, kernel, processor, memory,
+                        storage and network details.
                     </p>
 
                     <div class="docs-highlight">
-                        <i data-lucide="terminal"></i>
+                        <i data-lucide="terminal" aria-hidden="true"></i>
                         <div>
                             <strong>Designed for Linux</strong>
-                            <p>Built for a simple command-line experience on supported Linux distributions.</p>
+                            <p>
+                                HFXSystem provides a terminal-based way
+                                to view system information on supported
+                                Linux environments.
+                            </p>
                         </div>
                     </div>
                 </section>
 
+                <!-- 02 Requirements -->
                 <section id="requirements" class="docs-section">
                     <span class="section-tag">02 / COMPATIBILITY</span>
                     <h2>Requirements</h2>
 
-                    <p>Before installing HFXSystem, check your environment.</p>
+                    <p>
+                        Check these items before installing HFXSystem.
+                        The exact package availability depends on the
+                        repository configuration and published builds.
+                    </p>
 
                     <div class="detail-list">
                         <div class="detail-row">
@@ -117,13 +145,16 @@
                                 <h3>Operating System</h3>
                                 <p>Ubuntu or Debian-based Linux distributions.</p>
                             </div>
-                            <span class="detail-label">Linux</span>
+                            <span class="detail-label">LINUX</span>
                         </div>
 
                         <div class="detail-row">
                             <div>
                                 <h3>Architecture</h3>
-                                <p>Use a build that matches your system architecture.</p>
+                                <p>
+                                    The package must match the architecture
+                                    supported by the published build.
+                                </p>
                             </div>
                             <span class="detail-label">CPU</span>
                         </div>
@@ -131,90 +162,117 @@
                         <div class="detail-row">
                             <div>
                                 <h3>Permissions</h3>
-                                <p>Administrator privileges may be required for installation.</p>
+                                <p>
+                                    Administrator privileges may be needed
+                                    to configure repositories and install packages.
+                                </p>
                             </div>
-                            <span class="detail-label">Sudo</span>
+                            <span class="detail-label">SUDO</span>
                         </div>
 
                         <div class="detail-row">
                             <div>
-                                <h3>Internet Connection</h3>
-                                <p>Required to download packages from configured repositories.</p>
+                                <h3>Network Connection</h3>
+                                <p>
+                                    A connection is needed to retrieve packages
+                                    from configured APT repositories.
+                                </p>
                             </div>
-                            <span class="detail-label">Network</span>
+                            <span class="detail-label">APT</span>
                         </div>
                     </div>
                 </section>
 
+                <!-- 03 Installation -->
                 <section id="installation" class="docs-section">
                     <span class="section-tag">03 / INSTALLATION</span>
                     <h2>Installation</h2>
 
                     <p>
-                        If the HFXSystem APT repository has been configured
-                        for your system, install it using:
+                        If the HFXSystem APT repository is configured
+                        on your system and the package is available,
+                        refresh the package lists:
                     </p>
 
                     <div class="code-block">
                         <div class="code-header">
                             <span>TERMINAL</span>
-                            <button class="copy-btn" data-copy="sudo apt update">
-                                <i data-lucide="copy"></i> Copy
+                            <button class="copy-btn" type="button" data-copy="sudo apt update">
+                                <i data-lucide="copy" aria-hidden="true"></i>
+                                Copy
                             </button>
                         </div>
                         <code>sudo apt update</code>
                     </div>
 
+                    <p>Then install HFXSystem:</p>
+
                     <div class="code-block">
                         <div class="code-header">
                             <span>TERMINAL</span>
-                            <button class="copy-btn" data-copy="sudo apt install hfxsystem">
-                                <i data-lucide="copy"></i> Copy
+                            <button class="copy-btn" type="button" data-copy="sudo apt install hfxsystem">
+                                <i data-lucide="copy" aria-hidden="true"></i>
+                                Copy
                             </button>
                         </div>
                         <code>sudo apt install hfxsystem</code>
                     </div>
 
-                    <p>
-                        If the repository is not configured or the package
-                        has not been published, APT will not find the package.
-                        See the installation guide for the current setup.
-                    </p>
+                    <div class="docs-highlight">
+                        <i data-lucide="info" aria-hidden="true"></i>
+                        <div>
+                            <strong>Repository note</strong>
+                            <p>
+                                These commands work only when the HFXSystem
+                                repository is configured and a compatible
+                                package has been published. APT cannot find
+                                the package if either condition is missing.
+                            </p>
+                        </div>
+                    </div>
 
                     <a href="installation.html" class="text-link">
-                        Read installation guide <i data-lucide="arrow-up-right"></i>
+                        Read the installation guide
+                        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                     </a>
                 </section>
 
+                <!-- 04 First Run -->
                 <section id="first-run" class="docs-section">
                     <span class="section-tag">04 / QUICK START</span>
                     <h2>First Run</h2>
 
-                    <p>After a successful installation, run:</p>
+                    <p>
+                        After installation completes, launch HFXSystem
+                        from your terminal:
+                    </p>
 
                     <div class="code-block">
                         <div class="code-header">
                             <span>TERMINAL</span>
-                            <button class="copy-btn" data-copy="hfxsystem">
-                                <i data-lucide="copy"></i> Copy
+                            <button class="copy-btn" type="button" data-copy="hfxsystem">
+                                <i data-lucide="copy" aria-hidden="true"></i>
+                                Copy
                             </button>
                         </div>
                         <code>hfxsystem</code>
                     </div>
 
                     <p>
-                        The application should launch its system information
-                        display in your terminal.
+                        The command starts the system information display.
+                        The information shown may vary depending on the
+                        operating system, permissions and environment.
                     </p>
                 </section>
 
+                <!-- 05 Linux commands -->
                 <section id="commands" class="docs-section">
                     <span class="section-tag">05 / COMMAND REFERENCE</span>
                     <h2>Linux Commands</h2>
 
                     <p>
-                        HFXSystem focuses on system information. You can also
-                        use standard Linux commands to inspect individual components.
+                        You can use standard Linux commands to inspect
+                        individual parts of your system.
                     </p>
 
                     <div class="mini-command">
@@ -228,129 +286,176 @@
                     </div>
 
                     <div class="mini-command">
-                        <span>Disk information</span>
+                        <span>Disk space</span>
                         <code>df -h</code>
                     </div>
 
                     <div class="mini-command">
-                        <span>Operating system</span>
+                        <span>Operating system details</span>
                         <code>cat /etc/os-release</code>
                     </div>
 
                     <div class="mini-command">
-                        <span>Network information</span>
+                        <span>Network interfaces and addresses</span>
                         <code>ip addr</code>
                     </div>
 
+                    <div class="mini-command">
+                        <span>System uptime</span>
+                        <code>uptime</code>
+                    </div>
+
                     <a href="commands.html" class="text-link">
-                        Explore all commands <i data-lucide="arrow-up-right"></i>
+                        Explore the command reference
+                        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                     </a>
                 </section>
 
+                <!-- 06 Information modules -->
                 <section id="modules" class="docs-section">
                     <span class="section-tag">06 / SYSTEM MODULES</span>
                     <h2>Information Modules</h2>
 
-                    <p>Explore detailed information about different Linux components.</p>
+                    <p>
+                        Visit the individual pages to learn more about
+                        different Linux system components and related commands.
+                    </p>
 
                     <div class="module-links">
                         <a href="cpu.html">
-                            <i data-lucide="cpu"></i>
-                            <span><strong>CPU</strong><small>Processor information</small></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <i data-lucide="cpu" aria-hidden="true"></i>
+                            <span>
+                                <strong>CPU</strong>
+                                <small>Processor information</small>
+                            </span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                         </a>
 
                         <a href="memory.html">
-                            <i data-lucide="memory-stick"></i>
-                            <span><strong>Memory</strong><small>RAM and swap information</small></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <i data-lucide="memory-stick" aria-hidden="true"></i>
+                            <span>
+                                <strong>Memory</strong>
+                                <small>RAM and swap information</small>
+                            </span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                         </a>
 
                         <a href="storage.html">
-                            <i data-lucide="hard-drive"></i>
-                            <span><strong>Storage</strong><small>Disk and filesystem information</small></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <i data-lucide="hard-drive" aria-hidden="true"></i>
+                            <span>
+                                <strong>Storage</strong>
+                                <small>Disk and filesystem information</small>
+                            </span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                         </a>
 
                         <a href="system.html">
-                            <i data-lucide="monitor"></i>
-                            <span><strong>System</strong><small>OS and kernel information</small></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <i data-lucide="monitor" aria-hidden="true"></i>
+                            <span>
+                                <strong>System</strong>
+                                <small>Operating system and kernel details</small>
+                            </span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                         </a>
 
                         <a href="network.html">
-                            <i data-lucide="network"></i>
-                            <span><strong>Network</strong><small>IP and connectivity information</small></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <i data-lucide="network" aria-hidden="true"></i>
+                            <span>
+                                <strong>Network</strong>
+                                <small>Network interface information</small>
+                            </span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                         </a>
                     </div>
                 </section>
 
+                <!-- 07 Troubleshooting -->
                 <section id="troubleshooting" class="docs-section">
                     <span class="section-tag">07 / HELP</span>
                     <h2>Troubleshooting</h2>
 
                     <div class="trouble-item">
-                        <h3><i data-lucide="alert-circle"></i> Package not found</h3>
+                        <h3>
+                            <i data-lucide="alert-circle" aria-hidden="true"></i>
+                            Package not found
+                        </h3>
                         <p>
-                            Check whether the HFXSystem APT repository is configured
-                            correctly and whether the package has been published
-                            for your distribution.
+                            Confirm that the HFXSystem APT repository is
+                            configured correctly, refresh package lists,
+                            and check whether a compatible package has
+                            been published for your system.
                         </p>
                     </div>
 
                     <div class="trouble-item">
-                        <h3><i data-lucide="alert-circle"></i> Permission denied</h3>
+                        <h3>
+                            <i data-lucide="alert-circle" aria-hidden="true"></i>
+                            Permission denied
+                        </h3>
                         <p>
-                            Check file permissions and use administrator privileges
-                            when performing system-level installation tasks.
+                            Check the permissions of the command or file.
+                            Use administrator privileges only for tasks
+                            that require system-level access.
                         </p>
                     </div>
 
                     <div class="trouble-item">
-                        <h3><i data-lucide="alert-circle"></i> Missing command</h3>
+                        <h3>
+                            <i data-lucide="alert-circle" aria-hidden="true"></i>
+                            A Linux command is missing
+                        </h3>
                         <p>
-                            Some diagnostic commands may not be installed by default.
-                            Install the appropriate package for your Linux distribution.
+                            Some diagnostic commands may not be installed
+                            by default. Install the relevant package using
+                            your distribution's package manager.
                         </p>
                     </div>
 
                     <div class="trouble-item">
-                        <h3><i data-lucide="alert-circle"></i> Different VPS information</h3>
+                        <h3>
+                            <i data-lucide="alert-circle" aria-hidden="true"></i>
+                            VPS information looks different
+                        </h3>
                         <p>
-                            Virtual machines and containers may report virtualized
-                            hardware or restricted system information.
+                            Virtual machines and containers may report
+                            virtualized hardware or limited system details.
+                            Results can differ from a physical machine.
                         </p>
                     </div>
                 </section>
 
+                <!-- 08 Contribute -->
                 <section id="contribute" class="docs-section">
                     <span class="section-tag">08 / COMMUNITY</span>
                     <h2>Contribute</h2>
 
                     <p>
-                        HFXSystem is developed as an open-source project.
-                        You can explore the source code, report issues and
-                        contribute improvements through GitHub.
+                        Visit the HFXSystem repository to explore the source
+                        code, review project files, report issues or contribute
+                        improvements.
                     </p>
 
-                    <a href="https://github.com/HyperStudiosX/hfxsystem"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="primary-btn">
-                        <i data-lucide="github"></i>
+                    <a
+                        href="https://github.com/HyperStudiosX/hfxsystem"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="primary-btn"
+                    >
+                        <i data-lucide="github" aria-hidden="true"></i>
                         View GitHub Repository
+                        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                     </a>
                 </section>
             </div>
         </section>
 
+        <!-- Previous / next page -->
         <section class="page-navigation reveal-element">
-            <a href="network.html" class="page-nav-link">
-                <i data-lucide="arrow-left"></i>
+            <a href="commands.html" class="page-nav-link">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
                 <span>
-                    <small>PREVIOUS MODULE</small>
-                    <strong>Network Information</strong>
+                    <small>PREVIOUS PAGE</small>
+                    <strong>Linux Commands</strong>
                 </span>
             </a>
 
@@ -359,22 +464,21 @@
                     <small>NEXT PAGE</small>
                     <strong>About HFXSystem</strong>
                 </span>
-                <i data-lucide="arrow-right"></i>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
             </a>
         </section>
     </main>
 
-    <div id="copyToast" class="copy-toast">Command copied!</div>
+    <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
+        Command copied!
+    </div>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <a href="index.html" class="logo">
+            <a href="index.html" class="logo" aria-label="HFXSystem home">
                 <span class="logo-icon" aria-hidden="true">
-                    <svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 3 43 14v20L24 45 5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                        <path d="M13 15v18m0-9h12m0-9v18m0-9h10m0-9v18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
-                        <path d="m29 15 6 9-6 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
-                    </svg>
+                    <img src="hfxsystem.png" alt="">
                 </span>
                 <span>HFX<span class="green">System</span></span>
             </a>
@@ -387,7 +491,11 @@
                 <a href="commands.html">Commands</a>
                 <a href="documentation.html">Documentation</a>
                 <a href="about.html">About</a>
-                <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a
+                    href="https://github.com/HyperStudiosX/hfxsystem"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >GitHub</a>
             </div>
 
             <p class="copyright">
@@ -397,29 +505,46 @@
     </footer>
 
     <script src="script.js"></script>
-
     <script>
-        document.querySelectorAll("[data-copy]").forEach(button => {
-            button.addEventListener("click", async () => {
-                try {
-                    await navigator.clipboard.writeText(button.dataset.copy);
-
-                    const toast = document.getElementById("copyToast");
-                    toast.textContent = "Command copied!";
-                    toast.classList.add("show");
-
-                    setTimeout(() => toast.classList.remove("show"), 1800);
-                } catch {
-                    button.textContent = "Copy unavailable";
-                }
-            });
-        });
-
         if (window.lucide) {
             lucide.createIcons();
         }
 
-        document.getElementById("year").textContent = new Date().getFullYear();
+        const yearElement = document.getElementById("year");
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        const copyToast = document.getElementById("copyToast");
+
+        document.querySelectorAll("[data-copy]").forEach(button => {
+            button.addEventListener("click", async () => {
+                const command = button.dataset.copy;
+
+                try {
+                    await navigator.clipboard.writeText(command);
+
+                    if (copyToast) {
+                        copyToast.textContent = "Command copied!";
+                        copyToast.classList.add("show");
+
+                        window.setTimeout(() => {
+                            copyToast.classList.remove("show");
+                        }, 1800);
+                    }
+                } catch {
+                    if (copyToast) {
+                        copyToast.textContent = "Copy failed — select the command manually.";
+                        copyToast.classList.add("show");
+
+                        window.setTimeout(() => {
+                            copyToast.classList.remove("show");
+                        }, 2500);
+                    }
+                }
+            });
+        });
     </script>
 </body>
 </html>
+
