@@ -5,75 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050a07">
     <title>About | HFXSystem</title>
-    <meta name="description" content="Discover HFXSystem, a Linux system information utility built for a clean and simple terminal experience.">
+    <meta name="description" content="Discover HFXSystem, a Linux system information utility built for a clear and simple terminal experience.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-    <div class="background-grid"></div>
-    <div class="glow"></div>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
 
     <header class="navbar">
         <a href="index.html" class="logo" aria-label="HFXSystem Home">
             <span class="logo-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M24 3.5L41.75 13.75V34.25L24 44.5L6.25 34.25V13.75L24 3.5Z"
-                          stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                    <path d="M15 16V32M15 24H25M25 16V32M31 16H39M31 16V32M31 24H37"
-                          stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <img src="hfxsystem.png" alt="">
             </span>
             <span>HFX<span class="green">System</span></span>
         </a>
 
-        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
-            <i data-lucide="menu"></i>
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-controls="navLinks"
+            aria-expanded="false"
+        >
+            <i data-lucide="menu" aria-hidden="true"></i>
         </button>
 
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="installation.html">Installation</a>
             <a href="commands.html">Commands</a>
             <a href="documentation.html">Docs</a>
-            <a href="about.html">About</a>
+            <a href="about.html" class="active" aria-current="page">About</a>
         </nav>
 
-        <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer" class="nav-github">
-            <i data-lucide="github"></i> GitHub
+        <a
+            href="https://github.com/HyperStudiosX/hfxsystem"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-github"
+        >
+            <i data-lucide="github" aria-hidden="true"></i>
+            GitHub
         </a>
     </header>
 
     <main class="page-container">
 
+        <!-- PAGE INTRO -->
         <section class="page-hero reveal-element">
             <div class="section-tag">
-                <span class="status-dot"></span>
+                <span class="status-dot" aria-hidden="true"></span>
                 ABOUT THE PROJECT
             </div>
 
-            <h1>Built for Linux. <span class="green">Made Simple.</span></h1>
+            <h1>Built for Linux.<br><span class="green">Made Simple.</span></h1>
 
             <p>
-                Meet HFXSystem — a Linux system information utility
-                focused on clarity, simplicity and a better terminal experience.
+                HFXSystem is a Linux system information utility focused on
+                clarity, simplicity and a better terminal experience.
+                It brings useful details about your machine into one
+                organized terminal display.
             </p>
         </section>
 
+        <!-- PROJECT SHOWCASE -->
         <section class="about-showcase reveal-element">
             <div class="about-logo">
-                <div class="about-logo-mark">HFX</div>
+                <div class="about-logo-mark">
+                    <img src="hfxsystem.png" alt="HFXSystem project logo">
+                </div>
                 <span>HFXSYSTEM</span>
                 <small>LINUX SYSTEM INFORMATION</small>
             </div>
 
             <div class="about-showcase-content">
                 <span class="section-tag">THE PROJECT</span>
-                <h2>One command. <span class="green">Your system.</span></h2>
+                <h2>One command.<br><span class="green">Your system.</span></h2>
 
                 <p>
                     HFXSystem is designed to bring essential Linux system
@@ -82,16 +96,26 @@
                     can access important system details through one utility.
                 </p>
 
-                <a href="https://github.com/HyperStudiosX/hfxsystem"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="primary-btn">
-                    <i data-lucide="github"></i>
+                <p>
+                    The project focuses on presenting system information
+                    in a readable format while keeping the experience
+                    familiar to Linux users.
+                </p>
+
+                <a
+                    href="https://github.com/HyperStudiosX/hfxsystem"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="primary-btn"
+                >
+                    <i data-lucide="github" aria-hidden="true"></i>
                     Explore Source Code
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                 </a>
             </div>
         </section>
 
+        <!-- PROJECT APPROACH -->
         <section class="content-section reveal-element">
             <div class="section-heading">
                 <div>
@@ -102,31 +126,52 @@
 
             <div class="info-grid">
                 <article class="info-card">
-                    <div class="card-icon"><i data-lucide="terminal"></i></div>
+                    <div class="card-icon">
+                        <i data-lucide="terminal" aria-hidden="true"></i>
+                    </div>
                     <h3>Terminal First</h3>
-                    <p>Designed around the Linux command-line environment.</p>
+                    <p>
+                        Designed around the Linux command-line environment
+                        and the workflows users already know.
+                    </p>
                 </article>
 
                 <article class="info-card">
-                    <div class="card-icon"><i data-lucide="zap"></i></div>
+                    <div class="card-icon">
+                        <i data-lucide="zap" aria-hidden="true"></i>
+                    </div>
                     <h3>Simple Usage</h3>
-                    <p>Access important system information without unnecessary complexity.</p>
+                    <p>
+                        Access important system information through
+                        a straightforward command.
+                    </p>
                 </article>
 
                 <article class="info-card">
-                    <div class="card-icon"><i data-lucide="monitor"></i></div>
+                    <div class="card-icon">
+                        <i data-lucide="monitor" aria-hidden="true"></i>
+                    </div>
                     <h3>System Overview</h3>
-                    <p>Bring CPU, memory, storage and system details into one place.</p>
+                    <p>
+                        Bring CPU, memory, storage and system details
+                        together in one place.
+                    </p>
                 </article>
 
                 <article class="info-card">
-                    <div class="card-icon"><i data-lucide="code-2"></i></div>
+                    <div class="card-icon">
+                        <i data-lucide="code-2" aria-hidden="true"></i>
+                    </div>
                     <h3>Open Source</h3>
-                    <p>Explore the source code and contribute through GitHub.</p>
+                    <p>
+                        Explore the source code and follow project
+                        development through GitHub.
+                    </p>
                 </article>
             </div>
         </section>
 
+        <!-- PROJECT DETAILS -->
         <section class="content-section reveal-element">
             <div class="section-heading">
                 <div>
@@ -178,6 +223,7 @@
             </div>
         </section>
 
+        <!-- PROJECT VISION -->
         <section class="content-section reveal-element">
             <div class="section-heading">
                 <div>
@@ -188,7 +234,7 @@
 
             <div class="vision-card">
                 <div class="vision-icon">
-                    <i data-lucide="target"></i>
+                    <i data-lucide="target" aria-hidden="true"></i>
                 </div>
 
                 <h2>Less complexity. More clarity.</h2>
@@ -199,10 +245,11 @@
                     easier to read and more convenient to use.
                 </p>
 
-                <div class="vision-decoration">HFX_</div>
+                <div class="vision-decoration" aria-hidden="true">HFX_</div>
             </div>
         </section>
 
+        <!-- GITHUB CTA -->
         <section class="github-banner reveal-element">
             <div>
                 <span class="section-tag">OPEN SOURCE PROJECT</span>
@@ -213,19 +260,22 @@
                 </p>
             </div>
 
-            <a href="https://github.com/HyperStudiosX/hfxsystem"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="primary-btn">
-                <i data-lucide="github"></i>
+            <a
+                href="https://github.com/HyperStudiosX/hfxsystem"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-btn"
+            >
+                <i data-lucide="github" aria-hidden="true"></i>
                 Open GitHub
-                <i data-lucide="arrow-up-right"></i>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
         </section>
 
+        <!-- PAGE NAVIGATION -->
         <section class="page-navigation reveal-element">
             <a href="documentation.html" class="page-nav-link">
-                <i data-lucide="arrow-left"></i>
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
                 <span>
                     <small>PREVIOUS PAGE</small>
                     <strong>Documentation</strong>
@@ -237,22 +287,17 @@
                     <small>BACK TO</small>
                     <strong>Homepage</strong>
                 </span>
-                <i data-lucide="home"></i>
+                <i data-lucide="home" aria-hidden="true"></i>
             </a>
         </section>
-
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-content">
             <a href="index.html" class="logo" aria-label="HFXSystem Home">
                 <span class="logo-icon" aria-hidden="true">
-                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 3.5L41.75 13.75V34.25L24 44.5L6.25 34.25V13.75L24 3.5Z"
-                              stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                        <path d="M15 16V32M15 24H25M25 16V32M31 16H39M31 16V32M31 24H37"
-                              stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    <img src="hfxsystem.png" alt="">
                 </span>
                 <span>HFX<span class="green">System</span></span>
             </a>
@@ -265,7 +310,11 @@
                 <a href="commands.html">Commands</a>
                 <a href="documentation.html">Documentation</a>
                 <a href="about.html">About</a>
-                <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a
+                    href="https://github.com/HyperStudiosX/hfxsystem"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >GitHub</a>
             </div>
 
             <p class="copyright">
@@ -275,13 +324,15 @@
     </footer>
 
     <script src="script.js"></script>
-
     <script>
         if (window.lucide) {
             lucide.createIcons();
         }
 
-        document.getElementById("year").textContent = new Date().getFullYear();
+        const yearElement = document.getElementById("year");
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
     </script>
 </body>
 </html>
