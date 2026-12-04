@@ -4,18 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050a07">
-    <title>Installation | HFXSystem</title>
-    <meta name="description" content="Install and launch HFXSystem on a supported Ubuntu or Debian Linux system.">
+    <title>Linux Commands | HFXSystem</title>
+    <meta name="description" content="Useful Linux terminal commands for CPU, RAM, storage, network and system information.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Installation page fixes */
-
+        /* ===== HFXSystem logo sizing fix ===== */
         .navbar .brand {
             display: inline-flex;
             align-items: center;
@@ -23,144 +21,130 @@
             min-width: 0;
         }
 
-        .navbar .brand-icon {
+        .navbar .brand .site-logo {
+            display: block;
             width: 36px !important;
             height: 36px !important;
             min-width: 36px;
             max-width: 36px;
-            overflow: hidden;
             flex: 0 0 36px;
+            object-fit: cover;
             border-radius: 50%;
-            border: 1px solid rgba(157, 255, 101, 0.45);
-            background: #030604;
-            box-shadow: 0 0 14px rgba(70, 255, 70, 0.15);
         }
 
-        .navbar .brand-icon img {
+        .footer-brand .site-logo,
+        .footer .logo .site-logo {
             display: block;
-            width: 100% !important;
-            height: 100% !important;
-            max-width: 100%;
-            max-height: 100%;
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px;
+            max-width: 36px;
+            flex: 0 0 36px;
             object-fit: cover;
             border-radius: 50%;
         }
 
         .navbar .brand-name {
             white-space: nowrap;
-            font-size: 1rem;
         }
 
-        .footer .brand-icon {
-            width: 36px !important;
-            height: 36px !important;
-            min-width: 36px;
-            max-width: 36px;
-            flex: 0 0 36px;
-            overflow: hidden;
-            border-radius: 50%;
-        }
-
-        .footer .brand-icon img {
-            display: block;
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-
+        /* ===== Colorful HFX accents ===== */
         .hero-content h1 .accent,
-        .section-heading h2 .accent,
-        .docs-box h2 .accent {
+        .section-heading h2 .accent {
             color: transparent;
-            background: linear-gradient(100deg, #a3ff65 0%, #43f5a0 48%, #58f2d0 100%);
+            background: linear-gradient(100deg, #a3ff65, #43f5a0 48%, #58f2d0);
             background-clip: text;
             -webkit-background-clip: text;
         }
 
         .eyebrow {
-            color: #a7ff70;
-        }
-
-        .install-step .step-number {
-            color: #a3ff65;
-            border-color: rgba(157, 255, 101, 0.35);
-        }
-
-        .install-step h3,
-        .overview-card h3,
-        .trouble-item h3 {
-            color: #e9fff0;
-        }
-
-        .install-step h3:hover,
-        .overview-card:hover h3 {
             color: #a3ff65;
         }
 
-        .overview-card .card-icon {
-            color: #9dff65;
+        .category-heading > i {
+            color: #a3ff65;
         }
 
-        .overview-card:nth-child(2) .card-icon {
+        .command-category:nth-of-type(even) .category-heading > i {
             color: #58f2d0;
         }
 
-        .overview-card:nth-child(3) .card-icon {
-            color: #73caff;
+        .category-heading h2,
+        .command-card h3 {
+            color: #eaffef;
         }
 
-        .trouble-item h3 i {
+        .command-card .copy-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 68px;
+            border: 1px solid rgba(157, 255, 101, .24);
+            border-radius: 9px;
+            color: #a3ff65;
+            background: rgba(10, 25, 13, .9);
+            transition: color .2s ease, border-color .2s ease, background .2s ease;
+        }
+
+        .command-card .copy-button:hover {
+            color: #071007;
+            border-color: #a3ff65;
+            background: #a3ff65;
+        }
+
+        .command-card .copy-button svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .command-card .copy-button.copied {
             color: #58f2d0;
+            border-color: rgba(88, 242, 208, .55);
         }
 
-        /* Scrollable installation terminal */
+        /* ===== Scrollable terminal ===== */
         .terminal-window {
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        .terminal-header {
-            flex: 0 0 auto;
+            min-width: 0;
+            overflow: hidden;
         }
 
         .terminal-content {
-            max-height: clamp(300px, 44vw, 450px);
+            max-height: clamp(300px, 44vw, 420px);
             overflow: auto;
             overscroll-behavior: contain;
             scrollbar-width: thin;
-            scrollbar-color: rgba(157, 255, 101, 0.45) rgba(255, 255, 255, 0.035);
+            scrollbar-color: rgba(157, 255, 101, .45) rgba(255, 255, 255, .04);
             scroll-behavior: smooth;
         }
 
         .terminal-content::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
         }
 
         .terminal-content::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.035);
+            background: rgba(255, 255, 255, .04);
         }
 
         .terminal-content::-webkit-scrollbar-thumb {
-            border-radius: 10px;
-            background: rgba(157, 255, 101, 0.42);
+            background: rgba(157, 255, 101, .45);
+            border-radius: 8px;
         }
 
         .terminal-logo-wrap {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 5px 0 18px;
+            padding: 5px 0 16px;
         }
 
         .terminal-logo {
             display: block;
-            width: min(100%, 170px);
-            max-height: 140px;
+            width: min(100%, 155px);
+            max-height: 130px;
             object-fit: contain;
-            filter: drop-shadow(0 0 14px rgba(40, 255, 55, 0.16));
+            filter: drop-shadow(0 0 13px rgba(40, 255, 55, .18));
         }
 
         .terminal-version {
@@ -202,32 +186,32 @@
             color: #9caea1;
         }
 
-        /* Touch/click background ripple */
+        /* ===== Touch and mouse background ripple ===== */
         .hfx-touch-ripple {
             position: fixed;
             z-index: 9999;
             width: 12px;
             height: 12px;
-            border: 1px solid rgba(157, 255, 101, 0.75);
+            border: 1px solid rgba(157, 255, 101, .8);
             border-radius: 50%;
             pointer-events: none;
-            transform: translate(-50%, -50%) scale(0.2);
+            transform: translate(-50%, -50%) scale(.2);
             animation: hfxRipple 850ms ease-out forwards;
-            box-shadow: 0 0 18px rgba(65, 255, 90, 0.28);
+            box-shadow: 0 0 18px rgba(65, 255, 90, .25);
         }
 
         .hfx-touch-ripple::after {
             content: "";
             position: absolute;
             inset: -7px;
-            border: 1px solid rgba(88, 242, 208, 0.32);
+            border: 1px solid rgba(88, 242, 208, .32);
             border-radius: inherit;
         }
 
         @keyframes hfxRipple {
             0% {
-                opacity: 0.8;
-                transform: translate(-50%, -50%) scale(0.2);
+                opacity: .8;
+                transform: translate(-50%, -50%) scale(.2);
             }
             100% {
                 opacity: 0;
@@ -235,23 +219,24 @@
             }
         }
 
-        @media (max-width: 768px) {
-            .navbar .brand-icon,
-            .footer .brand-icon {
-                width: 34px !important;
-                height: 34px !important;
-                min-width: 34px;
-                max-width: 34px;
-                flex-basis: 34px;
+        @media (max-width: 700px) {
+            .navbar .brand .site-logo,
+            .footer-brand .site-logo,
+            .footer .logo .site-logo {
+                width: 32px !important;
+                height: 32px !important;
+                min-width: 32px;
+                max-width: 32px;
+                flex-basis: 32px;
             }
 
             .terminal-content {
-                max-height: 350px;
+                max-height: 300px;
             }
 
             .terminal-logo {
-                width: min(100%, 145px);
-                max-height: 120px;
+                width: min(100%, 135px);
+                max-height: 115px;
             }
 
             .terminal-line {
@@ -276,86 +261,55 @@
     <div class="background-grid" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
 
-    <!-- NAVIGATION -->
     <header class="navbar">
         <a href="index.html" class="brand" aria-label="HFXSystem home">
-            <div class="brand-icon">
-                <img src="hfxsystem.png" alt="HFXSystem logo">
-            </div>
+            <img src="hfxsystem.png" class="site-logo" alt="HFXSystem logo">
             <div class="brand-name">HFX<span>System</span></div>
         </a>
 
-        <button
-            class="mobile-menu"
-            id="mobileMenu"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-controls="navLinks"
-            aria-expanded="false"
-        >
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
             <i data-lucide="menu" aria-hidden="true"></i>
         </button>
 
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
             <a href="index.html">Home</a>
-            <a href="installation.html" class="active" aria-current="page">Installation</a>
-            <a href="commands.html">Commands</a>
+            <a href="installation.html">Installation</a>
+            <a href="commands.html" class="active" aria-current="page">Commands</a>
             <a href="documentation.html">Documentation</a>
             <a href="about.html">About</a>
         </nav>
-
-        <a
-            href="https://github.com/HyperStudiosX/hfxsystem"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-github"
-        >
-            <i data-lucide="github" aria-hidden="true"></i>
-            GitHub
-        </a>
     </header>
 
     <main>
-        <!-- HERO -->
         <section class="hero page-hero">
-            <div class="hero-content reveal-element">
+            <div class="hero-content">
                 <div class="eyebrow">
                     <span class="status-dot" aria-hidden="true"></span>
-                    INSTALLATION GUIDE
+                    LINUX COMMAND REFERENCE
                 </div>
 
-                <h1>Get started with <span class="accent">HFXSystem.</span></h1>
+                <h1>Your terminal.<br><span class="accent">Your commands.</span></h1>
 
                 <p class="hero-description">
-                    Install HFXSystem on a supported Linux environment
-                    and launch it directly from your terminal.
-                    Follow the steps below.
+                    A collection of useful Linux commands to inspect your
+                    processor, memory, storage, network and operating system.
                 </p>
 
-                <div class="hero-actions">
-                    <a href="#install" class="button-primary">
-                        Start installation
-                        <i data-lucide="arrow-down" aria-hidden="true"></i>
-                    </a>
-
-                    <a href="documentation.html" class="button-secondary">
-                        Read documentation
-                        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                    </a>
-                </div>
+                <a href="#command-list" class="button-primary">
+                    Explore commands <i data-lucide="arrow-down" aria-hidden="true"></i>
+                </a>
             </div>
 
-            <!-- TERMINAL PREVIEW -->
-            <div class="terminal-window reveal-element">
+            <div class="terminal-window">
                 <div class="terminal-header">
                     <div class="terminal-dots" aria-hidden="true">
                         <span></span><span></span><span></span>
                     </div>
-                    <span>installation — terminal</span>
-                    <span class="terminal-status">APT</span>
+                    <span>root@linux:~</span>
+                    <span class="terminal-status">ONLINE</span>
                 </div>
 
-                <div class="terminal-content" tabindex="0" aria-label="Terminal preview. Scroll to explore.">
+                <div class="terminal-content" tabindex="0" aria-label="Scrollable HFXSystem terminal preview">
                     <div class="terminal-logo-wrap">
                         <img src="hfxsystem.png" class="terminal-logo" alt="HFXSystem logo">
                     </div>
@@ -391,220 +345,333 @@
                         <span class="terminal-value">Network information</span>
                     </div>
 
-                    <div class="terminal-command-line">
-                        <span class="prompt">user@linux:~$</span> sudo apt update
-                    </div>
-                    <div class="terminal-output">Refreshing package lists...</div>
+                    <p class="terminal-command-line"><span class="prompt">root@linux:~#</span> lscpu</p>
+                    <p class="terminal-output">Architecture: x86_64</p>
+                    <p class="terminal-output">CPU(s): 8</p>
 
-                    <div class="terminal-command-line">
-                        <span class="prompt">user@linux:~$</span> sudo apt install hfxsystem
-                    </div>
-                    <div class="terminal-output">Install from the configured HFXSystem APT repository.</div>
+                    <p class="terminal-command-line"><span class="prompt">root@linux:~#</span> free -h</p>
+                    <p class="terminal-output">              total   used   free</p>
+                    <p class="terminal-output">Mem:          7.8Gi  2.1Gi  4.9Gi</p>
 
-                    <div class="terminal-command-line">
-                        <span class="prompt">user@linux:~$</span> hfxsystem
-                    </div>
-                    <div class="terminal-output">HFXSystem launched — system information preview.</div>
-
-                    <div class="terminal-command-line">
-                        <span class="prompt">user@linux:~$</span>
-                        <span class="cursor">▋</span>
-                    </div>
+                    <p class="terminal-command-line"><span class="prompt">root@linux:~#</span> <span class="cursor">▋</span></p>
                 </div>
             </div>
         </section>
 
-        <!-- INSTALL STEPS -->
-        <section class="section-container" id="install">
-            <div class="section-heading reveal-element">
-                <span class="eyebrow">01 / QUICK INSTALL</span>
-                <h2>Install in <span class="accent">three steps.</span></h2>
-                <p>
-                    These commands assume that the HFXSystem APT repository
-                    is already configured on your system.
-                </p>
+        <section class="section-container" id="command-list">
+            <div class="section-heading">
+                <span class="eyebrow">COMMAND LIBRARY</span>
+                <h2>Explore Linux <span class="accent">commands.</span></h2>
+                <p>Select a category and copy the command you need.</p>
             </div>
 
-            <div class="install-steps">
-                <article class="install-step reveal-element">
-                    <div class="step-number">01</div>
-                    <div class="step-info">
-                        <h3>Update package lists</h3>
-                        <p>
-                            Refresh APT's package information so it can
-                            find the latest packages from your configured sources.
-                        </p>
-                        <div class="command-box">
-                            <code>sudo apt update</code>
-                            <button class="copy-button" type="button" data-copy="sudo apt update" aria-label="Copy apt update command">
-                                <i data-lucide="copy" aria-hidden="true"></i>
-                            </button>
-                        </div>
+            <!-- PROCESSOR & CPU -->
+            <div class="command-category">
+                <div class="category-heading">
+                    <i data-lucide="cpu" aria-hidden="true"></i>
+                    <div>
+                        <h2>Processor &amp; CPU</h2>
+                        <p>Inspect processor details and system load.</p>
                     </div>
-                </article>
+                </div>
 
-                <article class="install-step reveal-element">
-                    <div class="step-number">02</div>
-                    <div class="step-info">
-                        <h3>Install HFXSystem</h3>
-                        <p>
-                            Install the package from the configured
-                            HFXSystem APT repository.
-                        </p>
+                <div class="command-list">
+                    <article class="command-card">
+                        <div>
+                            <h3>CPU information</h3>
+                            <p>Display processor architecture, cores and specifications.</p>
+                        </div>
                         <div class="command-box">
-                            <code>sudo apt install hfxsystem</code>
-                            <button class="copy-button" type="button" data-copy="sudo apt install hfxsystem" aria-label="Copy HFXSystem installation command">
-                                <i data-lucide="copy" aria-hidden="true"></i>
+                            <code>lscpu</code>
+                            <button class="copy-button" type="button" data-copy="lscpu" aria-label="Copy lscpu command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
                             </button>
                         </div>
-                        <p class="install-note">
-                            <i data-lucide="info" aria-hidden="true"></i>
-                            The repository must be configured and a compatible
-                            HFXSystem package must be published for your system.
-                        </p>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="install-step reveal-element">
-                    <div class="step-number">03</div>
-                    <div class="step-info">
-                        <h3>Launch HFXSystem</h3>
-                        <p>
-                            Once installation completes, run the command
-                            from your terminal.
-                        </p>
+                    <article class="command-card">
+                        <div>
+                            <h3>CPU details</h3>
+                            <p>Read detailed processor information.</p>
+                        </div>
                         <div class="command-box">
-                            <code>hfxsystem</code>
-                            <button class="copy-button" type="button" data-copy="hfxsystem" aria-label="Copy HFXSystem launch command">
-                                <i data-lucide="copy" aria-hidden="true"></i>
+                            <code>cat /proc/cpuinfo</code>
+                            <button class="copy-button" type="button" data-copy="cat /proc/cpuinfo" aria-label="Copy CPU details command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
                             </button>
                         </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>System load</h3>
+                            <p>Show current system load averages.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>uptime</code>
+                            <button class="copy-button" type="button" data-copy="uptime" aria-label="Copy uptime command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Live processes</h3>
+                            <p>Monitor running processes and resource usage.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>top</code>
+                            <button class="copy-button" type="button" data-copy="top" aria-label="Copy top command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- MEMORY & RAM -->
+            <div class="command-category">
+                <div class="category-heading">
+                    <i data-lucide="memory-stick" aria-hidden="true"></i>
+                    <div>
+                        <h2>Memory &amp; RAM</h2>
+                        <p>Check memory capacity and usage.</p>
                     </div>
-                </article>
+                </div>
+
+                <div class="command-list">
+                    <article class="command-card">
+                        <div>
+                            <h3>Memory overview</h3>
+                            <p>Display total, used, free and available memory.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>free -h</code>
+                            <button class="copy-button" type="button" data-copy="free -h" aria-label="Copy free command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Detailed memory data</h3>
+                            <p>Read detailed memory information from the kernel.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>cat /proc/meminfo</code>
+                            <button class="copy-button" type="button" data-copy="cat /proc/meminfo" aria-label="Copy memory details command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Memory usage</h3>
+                            <p>Show memory usage in a process-oriented view.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>vmstat -s</code>
+                            <button class="copy-button" type="button" data-copy="vmstat -s" aria-label="Copy vmstat command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- STORAGE & DISK -->
+            <div class="command-category">
+                <div class="category-heading">
+                    <i data-lucide="hard-drive" aria-hidden="true"></i>
+                    <div>
+                        <h2>Storage &amp; Disk</h2>
+                        <p>Inspect mounted filesystems and disk usage.</p>
+                    </div>
+                </div>
+
+                <div class="command-list">
+                    <article class="command-card">
+                        <div>
+                            <h3>Disk space</h3>
+                            <p>Show filesystem space in readable units.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>df -h</code>
+                            <button class="copy-button" type="button" data-copy="df -h" aria-label="Copy disk space command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Directory size</h3>
+                            <p>Display the size of files and directories.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>du -sh *</code>
+                            <button class="copy-button" type="button" data-copy="du -sh *" aria-label="Copy directory size command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Block devices</h3>
+                            <p>List disks, partitions and block devices.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>lsblk</code>
+                            <button class="copy-button" type="button" data-copy="lsblk" aria-label="Copy lsblk command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- NETWORK -->
+            <div class="command-category">
+                <div class="category-heading">
+                    <i data-lucide="network" aria-hidden="true"></i>
+                    <div>
+                        <h2>Network</h2>
+                        <p>Inspect network interfaces and connectivity.</p>
+                    </div>
+                </div>
+
+                <div class="command-list">
+                    <article class="command-card">
+                        <div>
+                            <h3>IP addresses</h3>
+                            <p>Show configured network interfaces and IP addresses.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>ip addr</code>
+                            <button class="copy-button" type="button" data-copy="ip addr" aria-label="Copy IP address command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Network routes</h3>
+                            <p>Display the system routing table.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>ip route</code>
+                            <button class="copy-button" type="button" data-copy="ip route" aria-label="Copy network routes command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Connectivity test</h3>
+                            <p>Test connectivity to a hostname.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>ping -c 4 google.com</code>
+                            <button class="copy-button" type="button" data-copy="ping -c 4 google.com" aria-label="Copy ping command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- SYSTEM INFORMATION -->
+            <div class="command-category">
+                <div class="category-heading">
+                    <i data-lucide="monitor" aria-hidden="true"></i>
+                    <div>
+                        <h2>System information</h2>
+                        <p>Get operating system and kernel details.</p>
+                    </div>
+                </div>
+
+                <div class="command-list">
+                    <article class="command-card">
+                        <div>
+                            <h3>Kernel information</h3>
+                            <p>Display kernel and system architecture details.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>uname -a</code>
+                            <button class="copy-button" type="button" data-copy="uname -a" aria-label="Copy kernel information command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>OS release</h3>
+                            <p>Show Linux distribution and version details.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>cat /etc/os-release</code>
+                            <button class="copy-button" type="button" data-copy="cat /etc/os-release" aria-label="Copy OS release command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>Hostname</h3>
+                            <p>Display the current system hostname.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>hostnamectl</code>
+                            <button class="copy-button" type="button" data-copy="hostnamectl" aria-label="Copy hostname command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="command-card">
+                        <div>
+                            <h3>System uptime</h3>
+                            <p>Show how long the system has been running.</p>
+                        </div>
+                        <div class="command-box">
+                            <code>uptime -p</code>
+                            <button class="copy-button" type="button" data-copy="uptime -p" aria-label="Copy system uptime command" title="Copy command">
+                                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- REQUIREMENTS -->
         <section class="section-container">
-            <div class="section-heading reveal-element">
-                <span class="eyebrow">02 / SYSTEM REQUIREMENTS</span>
-                <h2>Before you <span class="accent">install.</span></h2>
-                <p>Check these basics before installing HFXSystem.</p>
-            </div>
-
-            <div class="overview-grid">
-                <article class="overview-card reveal-element">
-                    <div class="card-icon">
-                        <i data-lucide="monitor" aria-hidden="true"></i>
-                    </div>
-                    <h3>Linux distribution</h3>
-                    <p>Ubuntu or Debian-based Linux environment.</p>
-                </article>
-
-                <article class="overview-card reveal-element">
-                    <div class="card-icon">
-                        <i data-lucide="terminal" aria-hidden="true"></i>
-                    </div>
-                    <h3>Terminal access</h3>
-                    <p>A shell with APT package management available.</p>
-                </article>
-
-                <article class="overview-card reveal-element">
-                    <div class="card-icon">
-                        <i data-lucide="shield-check" aria-hidden="true"></i>
-                    </div>
-                    <h3>Permissions</h3>
-                    <p>Root access or sudo privileges for package installation.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- TROUBLESHOOTING -->
-        <section class="section-container">
-            <div class="section-heading reveal-element">
-                <span class="eyebrow">03 / TROUBLESHOOTING</span>
-                <h2>Common installation <span class="accent">issues.</span></h2>
-                <p>Check these points if installation does not work as expected.</p>
-            </div>
-
-            <div class="troubleshooting-list">
-                <article class="trouble-item reveal-element">
-                    <h3>
-                        <i data-lucide="alert-circle" aria-hidden="true"></i>
-                        Unable to locate package
-                    </h3>
-                    <p>
-                        Check that the HFXSystem APT repository is configured
-                        correctly and that a compatible package is available.
-                        Then run <code>sudo apt update</code> again.
-                    </p>
-                </article>
-
-                <article class="trouble-item reveal-element">
-                    <h3>
-                        <i data-lucide="lock" aria-hidden="true"></i>
-                        Permission denied
-                    </h3>
-                    <p>
-                        Package installation requires administrator privileges.
-                        Use sudo, or run the command as root.
-                    </p>
-                </article>
-
-                <article class="trouble-item reveal-element">
-                    <h3>
-                        <i data-lucide="terminal" aria-hidden="true"></i>
-                        Command not found
-                    </h3>
-                    <p>
-                        Confirm that the package installed successfully.
-                        If installation failed, resolve the APT error first
-                        and then try launching HFXSystem again.
-                    </p>
-                </article>
-
-                <article class="trouble-item reveal-element">
-                    <h3>
-                        <i data-lucide="server" aria-hidden="true"></i>
-                        VPS or container reports limited information
-                    </h3>
-                    <p>
-                        Virtual machines and containers may expose only
-                        virtualized or restricted hardware details.
-                        The displayed information can differ from a physical host.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- MORE HELP -->
-        <section class="section-container">
-            <div class="docs-box reveal-element">
+            <div class="docs-box">
                 <div>
-                    <span class="eyebrow">04 / MORE HELP</span>
-                    <h2>Explore the documentation.</h2>
-                    <p>
-                        Learn about HFXSystem, its information modules
-                        and useful Linux commands.
-                    </p>
+                    <span class="eyebrow">HFXSYSTEM</span>
+                    <h2>System information, simplified.</h2>
+                    <p>Explore the installation guide to get HFXSystem running on your Linux machine.</p>
                 </div>
 
-                <a href="documentation.html" class="button-primary">
-                    View documentation
-                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                <a href="installation.html" class="button-primary">
+                    Installation guide <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                 </a>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">
-            <a href="index.html" class="brand" aria-label="HFXSystem home">
-                <div class="brand-icon">
-                    <img src="hfxsystem.png" alt="HFXSystem logo">
-                </div>
-                <div class="brand-name">HFX<span>System</span></div>
+            <a href="index.html" class="logo">
+                <img src="hfxsystem.png" class="site-logo" alt="HFXSystem logo">
+                <span>HFX<span class="accent">System</span></span>
             </a>
             <p>Know your system. Own your terminal.</p>
         </div>
@@ -615,7 +682,6 @@
             <a href="commands.html">Commands</a>
             <a href="documentation.html">Documentation</a>
             <a href="about.html">About</a>
-            <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
         <p class="copyright">
@@ -627,37 +693,44 @@
         Command copied!
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="script.js"></script>
 
     <script>
-        /* Copy installation commands */
+        /* Copy command buttons */
         document.querySelectorAll("[data-copy]").forEach(button => {
             button.addEventListener("click", async () => {
                 const command = button.dataset.copy;
                 const toast = document.getElementById("copyToast");
+                const label = button.querySelector("span");
 
                 try {
                     await navigator.clipboard.writeText(command);
+                    if (label) label.textContent = "Copied!";
+                    button.classList.add("copied");
                     toast.textContent = "Command copied!";
                 } catch (error) {
-                    toast.textContent = "Clipboard unavailable — copy the command manually.";
+                    toast.textContent = "Clipboard unavailable — copy manually.";
                 }
 
                 toast.classList.add("show");
 
                 window.setTimeout(() => {
                     toast.classList.remove("show");
+                    button.classList.remove("copied");
+                    if (label) label.textContent = "Copy";
                 }, 1800);
             });
         });
 
-        /* Touch/click background ripple */
+        /* Touch/mouse background ripple */
         (() => {
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
             let lastRipple = 0;
 
-            function createRipple(x, y) {
-                if (reduceMotion.matches) return;
+            document.addEventListener("pointerdown", event => {
+                if (event.pointerType !== "touch" && event.pointerType !== "mouse") return;
 
                 const now = Date.now();
                 if (now - lastRipple < 90) return;
@@ -665,17 +738,11 @@
 
                 const ripple = document.createElement("span");
                 ripple.className = "hfx-touch-ripple";
-                ripple.style.left = `${x}px`;
-                ripple.style.top = `${y}px`;
+                ripple.style.left = `${event.clientX}px`;
+                ripple.style.top = `${event.clientY}px`;
+
                 document.body.appendChild(ripple);
-
                 ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-            }
-
-            document.addEventListener("pointerdown", event => {
-                if (event.pointerType === "touch" || event.pointerType === "mouse") {
-                    createRipple(event.clientX, event.clientY);
-                }
             }, { passive: true });
         })();
 
