@@ -12,6 +12,264 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Installation page fixes */
+
+        .navbar .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .navbar .brand-icon {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px;
+            max-width: 36px;
+            overflow: hidden;
+            flex: 0 0 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(157, 255, 101, 0.45);
+            background: #030604;
+            box-shadow: 0 0 14px rgba(70, 255, 70, 0.15);
+        }
+
+        .navbar .brand-icon img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .navbar .brand-name {
+            white-space: nowrap;
+            font-size: 1rem;
+        }
+
+        .footer .brand-icon {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px;
+            max-width: 36px;
+            flex: 0 0 36px;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        .footer .brand-icon img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-content h1 .accent,
+        .section-heading h2 .accent,
+        .docs-box h2 .accent {
+            color: transparent;
+            background: linear-gradient(100deg, #a3ff65 0%, #43f5a0 48%, #58f2d0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .eyebrow {
+            color: #a7ff70;
+        }
+
+        .install-step .step-number {
+            color: #a3ff65;
+            border-color: rgba(157, 255, 101, 0.35);
+        }
+
+        .install-step h3,
+        .overview-card h3,
+        .trouble-item h3 {
+            color: #e9fff0;
+        }
+
+        .install-step h3:hover,
+        .overview-card:hover h3 {
+            color: #a3ff65;
+        }
+
+        .overview-card .card-icon {
+            color: #9dff65;
+        }
+
+        .overview-card:nth-child(2) .card-icon {
+            color: #58f2d0;
+        }
+
+        .overview-card:nth-child(3) .card-icon {
+            color: #73caff;
+        }
+
+        .trouble-item h3 i {
+            color: #58f2d0;
+        }
+
+        /* Scrollable installation terminal */
+        .terminal-window {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .terminal-header {
+            flex: 0 0 auto;
+        }
+
+        .terminal-content {
+            max-height: clamp(300px, 44vw, 450px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(157, 255, 101, 0.45) rgba(255, 255, 255, 0.035);
+            scroll-behavior: smooth;
+        }
+
+        .terminal-content::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        .terminal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .terminal-content::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: rgba(157, 255, 101, 0.42);
+        }
+
+        .terminal-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 0 18px;
+        }
+
+        .terminal-logo {
+            display: block;
+            width: min(100%, 170px);
+            max-height: 140px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(40, 255, 55, 0.16));
+        }
+
+        .terminal-version {
+            margin-bottom: 12px;
+            color: #a3ff65;
+            font-weight: 700;
+        }
+
+        .terminal-version span {
+            color: #58f2d0;
+        }
+
+        .terminal-line {
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            gap: 10px;
+            padding: 3px 0;
+        }
+
+        .terminal-key {
+            color: #73caff;
+        }
+
+        .terminal-value {
+            color: #d6e5da;
+            overflow-wrap: anywhere;
+        }
+
+        .terminal-command-line {
+            margin-top: 12px;
+            color: #a3ff65;
+        }
+
+        .terminal-command-line .prompt {
+            color: #58f2d0;
+        }
+
+        .terminal-output {
+            color: #9caea1;
+        }
+
+        /* Touch/click background ripple */
+        .hfx-touch-ripple {
+            position: fixed;
+            z-index: 9999;
+            width: 12px;
+            height: 12px;
+            border: 1px solid rgba(157, 255, 101, 0.75);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.2);
+            animation: hfxRipple 850ms ease-out forwards;
+            box-shadow: 0 0 18px rgba(65, 255, 90, 0.28);
+        }
+
+        .hfx-touch-ripple::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border: 1px solid rgba(88, 242, 208, 0.32);
+            border-radius: inherit;
+        }
+
+        @keyframes hfxRipple {
+            0% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(12);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .brand-icon,
+            .footer .brand-icon {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px;
+                max-width: 34px;
+                flex-basis: 34px;
+            }
+
+            .terminal-content {
+                max-height: 350px;
+            }
+
+            .terminal-logo {
+                width: min(100%, 145px);
+                max-height: 120px;
+            }
+
+            .terminal-line {
+                grid-template-columns: 72px minmax(0, 1fr);
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hfx-touch-ripple {
+                display: none;
+            }
+
+            .terminal-content {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -97,17 +355,61 @@
                     <span class="terminal-status">APT</span>
                 </div>
 
-                <div class="terminal-content">
-                    <p><span class="terminal-green">user@linux</span>:~$ sudo apt update</p>
-                    <p class="terminal-muted">Refreshing package lists...</p>
+                <div class="terminal-content" tabindex="0" aria-label="Terminal preview. Scroll to explore.">
+                    <div class="terminal-logo-wrap">
+                        <img src="hfxsystem.png" class="terminal-logo" alt="HFXSystem logo">
+                    </div>
 
-                    <p><span class="terminal-green">user@linux</span>:~$ sudo apt install hfxsystem</p>
-                    <p class="terminal-muted">Installing HFXSystem package...</p>
+                    <div class="terminal-version">HFXSystem <span>v1.0</span></div>
 
-                    <p><span class="terminal-green">user@linux</span>:~$ hfxsystem</p>
-                    <p class="terminal-success">HFXSystem launched</p>
+                    <div class="terminal-line">
+                        <span class="terminal-key">OS</span>
+                        <span class="terminal-value">Linux / Ubuntu / Debian</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">HOST</span>
+                        <span class="terminal-value">hfxsystem</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">KERNEL</span>
+                        <span class="terminal-value">Linux x86_64</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">CPU</span>
+                        <span class="terminal-value">Processor information</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">MEMORY</span>
+                        <span class="terminal-value">RAM usage / total</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">STORAGE</span>
+                        <span class="terminal-value">Disk usage / total</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-key">NETWORK</span>
+                        <span class="terminal-value">Network information</span>
+                    </div>
 
-                    <p><span class="terminal-green">user@linux</span>:~$ <span class="cursor">▋</span></p>
+                    <div class="terminal-command-line">
+                        <span class="prompt">user@linux:~$</span> sudo apt update
+                    </div>
+                    <div class="terminal-output">Refreshing package lists...</div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">user@linux:~$</span> sudo apt install hfxsystem
+                    </div>
+                    <div class="terminal-output">Install from the configured HFXSystem APT repository.</div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">user@linux:~$</span> hfxsystem
+                    </div>
+                    <div class="terminal-output">HFXSystem launched — system information preview.</div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">user@linux:~$</span>
+                        <span class="cursor">▋</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -126,22 +428,15 @@
             <div class="install-steps">
                 <article class="install-step reveal-element">
                     <div class="step-number">01</div>
-
                     <div class="step-info">
                         <h3>Update package lists</h3>
                         <p>
                             Refresh APT's package information so it can
                             find the latest packages from your configured sources.
                         </p>
-
                         <div class="command-box">
                             <code>sudo apt update</code>
-                            <button
-                                class="copy-button"
-                                type="button"
-                                data-copy="sudo apt update"
-                                aria-label="Copy apt update command"
-                            >
+                            <button class="copy-button" type="button" data-copy="sudo apt update" aria-label="Copy apt update command">
                                 <i data-lucide="copy" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -150,26 +445,18 @@
 
                 <article class="install-step reveal-element">
                     <div class="step-number">02</div>
-
                     <div class="step-info">
                         <h3>Install HFXSystem</h3>
                         <p>
                             Install the package from the configured
                             HFXSystem APT repository.
                         </p>
-
                         <div class="command-box">
                             <code>sudo apt install hfxsystem</code>
-                            <button
-                                class="copy-button"
-                                type="button"
-                                data-copy="sudo apt install hfxsystem"
-                                aria-label="Copy HFXSystem installation command"
-                            >
+                            <button class="copy-button" type="button" data-copy="sudo apt install hfxsystem" aria-label="Copy HFXSystem installation command">
                                 <i data-lucide="copy" aria-hidden="true"></i>
                             </button>
                         </div>
-
                         <p class="install-note">
                             <i data-lucide="info" aria-hidden="true"></i>
                             The repository must be configured and a compatible
@@ -180,22 +467,15 @@
 
                 <article class="install-step reveal-element">
                     <div class="step-number">03</div>
-
                     <div class="step-info">
                         <h3>Launch HFXSystem</h3>
                         <p>
                             Once installation completes, run the command
                             from your terminal.
                         </p>
-
                         <div class="command-box">
                             <code>hfxsystem</code>
-                            <button
-                                class="copy-button"
-                                type="button"
-                                data-copy="hfxsystem"
-                                aria-label="Copy HFXSystem launch command"
-                            >
+                            <button class="copy-button" type="button" data-copy="hfxsystem" aria-label="Copy HFXSystem launch command">
                                 <i data-lucide="copy" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -326,7 +606,6 @@
                 </div>
                 <div class="brand-name">HFX<span>System</span></div>
             </a>
-
             <p>Know your system. Own your terminal.</p>
         </div>
 
@@ -336,11 +615,7 @@
             <a href="commands.html">Commands</a>
             <a href="documentation.html">Documentation</a>
             <a href="about.html">About</a>
-            <a
-                href="https://github.com/HyperStudiosX/hfxsystem"
-                target="_blank"
-                rel="noopener noreferrer"
-            >GitHub</a>
+            <a href="https://github.com/HyperStudiosX/hfxsystem" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
         <p class="copyright">
@@ -353,7 +628,9 @@
     </div>
 
     <script src="script.js"></script>
+
     <script>
+        /* Copy installation commands */
         document.querySelectorAll("[data-copy]").forEach(button => {
             button.addEventListener("click", async () => {
                 const command = button.dataset.copy;
@@ -373,6 +650,38 @@
                 }, 1800);
             });
         });
+
+        /* Touch/click background ripple */
+        (() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let lastRipple = 0;
+
+            function createRipple(x, y) {
+                if (reduceMotion.matches) return;
+
+                const now = Date.now();
+                if (now - lastRipple < 90) return;
+                lastRipple = now;
+
+                const ripple = document.createElement("span");
+                ripple.className = "hfx-touch-ripple";
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                document.body.appendChild(ripple);
+
+                ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+            }
+
+            document.addEventListener("pointerdown", event => {
+                if (event.pointerType === "touch" || event.pointerType === "mouse") {
+                    createRipple(event.clientX, event.clientY);
+                }
+            }, { passive: true });
+        })();
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     </script>
 </body>
 </html>
