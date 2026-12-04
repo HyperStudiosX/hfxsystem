@@ -12,6 +12,270 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* INDEX PAGE OVERRIDES — compact logo, colorful accents, terminal and interaction */
+
+        .navbar .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .navbar .brand-icon {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 1px solid rgba(157, 255, 101, 0.45);
+            background: #030604;
+            box-shadow: 0 0 14px rgba(70, 255, 70, 0.15);
+        }
+
+        .navbar .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .navbar .brand-name {
+            white-space: nowrap;
+            font-size: 1rem;
+        }
+
+        .footer .brand-icon {
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        .footer .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-content h1 span,
+        .section-heading h2 span,
+        .install-banner h2 span,
+        .why-section .section-heading h2 span,
+        .docs-box h2 span {
+            color: transparent;
+            background: linear-gradient(100deg, #a3ff65 0%, #43f5a0 48%, #58f2d0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .hero-badge,
+        .eyebrow {
+            color: #a7ff70;
+        }
+
+        .hero-content h1 {
+            text-wrap: balance;
+        }
+
+        .overview-card h3,
+        .why-item h3 {
+            color: #e9fff0;
+            transition: color 180ms ease;
+        }
+
+        .overview-card:hover h3,
+        .why-item:hover h3 {
+            color: #a3ff65;
+        }
+
+        .overview-icon {
+            color: #9dff65;
+        }
+
+        .overview-card:nth-child(2n) .overview-icon {
+            color: #58f2d0;
+        }
+
+        .overview-card:nth-child(3n) .overview-icon {
+            color: #73caff;
+        }
+
+        .card-link {
+            color: #a3ff65;
+        }
+
+        .why-item > i {
+            color: #58f2d0;
+        }
+
+        .install-banner {
+            border-color: rgba(88, 242, 208, 0.22);
+            background:
+                radial-gradient(ellipse at 0% 100%, rgba(88, 242, 208, 0.08), transparent 50%),
+                radial-gradient(ellipse at 100% 0%, rgba(157, 255, 101, 0.08), transparent 48%),
+                var(--surface);
+        }
+
+        .terminal-window {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .terminal-header {
+            flex: 0 0 auto;
+        }
+
+        .terminal-content {
+            max-height: clamp(300px, 46vw, 470px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(157, 255, 101, 0.45) rgba(255, 255, 255, 0.035);
+            scroll-behavior: smooth;
+        }
+
+        .terminal-content::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        .terminal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .terminal-content::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: rgba(157, 255, 101, 0.42);
+        }
+
+        .terminal-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0 18px;
+        }
+
+        .terminal-logo {
+            display: block;
+            width: min(100%, 190px);
+            max-height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(40, 255, 55, 0.16));
+        }
+
+        .terminal-version {
+            margin-bottom: 12px;
+            color: #a3ff65;
+            font-weight: 700;
+        }
+
+        .terminal-version span {
+            color: #58f2d0;
+        }
+
+        .terminal-line {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr);
+            gap: 12px;
+            padding: 3px 0;
+        }
+
+        .terminal-key {
+            color: #73caff;
+        }
+
+        .terminal-value {
+            color: #d6e5da;
+            overflow-wrap: anywhere;
+        }
+
+        .terminal-command-line {
+            margin-top: 12px;
+            color: #a3ff65;
+        }
+
+        .terminal-command-line .prompt {
+            color: #58f2d0;
+        }
+
+        .terminal-output {
+            color: #9caea1;
+        }
+
+        .terminal-footer {
+            flex: 0 0 auto;
+        }
+
+        /* Pointer/touch ripple layer */
+        .hfx-touch-ripple {
+            position: fixed;
+            z-index: 9999;
+            width: 12px;
+            height: 12px;
+            border: 1px solid rgba(157, 255, 101, 0.75);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.2);
+            animation: hfxRipple 850ms ease-out forwards;
+            box-shadow: 0 0 18px rgba(65, 255, 90, 0.28);
+        }
+
+        .hfx-touch-ripple::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border: 1px solid rgba(88, 242, 208, 0.32);
+            border-radius: inherit;
+        }
+
+        @keyframes hfxRipple {
+            0% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(12);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .brand-icon {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px;
+            }
+
+            .terminal-content {
+                max-height: 360px;
+            }
+
+            .terminal-logo {
+                width: min(100%, 155px);
+                max-height: 125px;
+            }
+
+            .terminal-line {
+                grid-template-columns: 76px minmax(0, 1fr);
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hfx-touch-ripple {
+                display: none;
+            }
+
+            .terminal-content {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -106,8 +370,8 @@
                 </div>
             </div>
 
-            <!-- TERMINAL PREVIEW -->
-            <div class="terminal-window" aria-label="HFXSystem terminal preview">
+            <!-- SCROLLABLE TERMINAL PREVIEW -->
+            <div class="terminal-window" aria-label="Scrollable HFXSystem terminal preview">
                 <div class="terminal-header">
                     <div class="terminal-controls" aria-hidden="true">
                         <span class="red"></span>
@@ -119,13 +383,9 @@
                     <i data-lucide="terminal-square" aria-hidden="true"></i>
                 </div>
 
-                <div class="terminal-content">
-                    <div class="terminal-ascii" aria-label="HFXSystem ASCII logo">
- _   _ _____  __  __
-| | | |  ___| \ \/ /
-| |_| | |_     \  /
-|  _  |  _|    /  \
-|_| |_|_|     /_/\_\
+                <div class="terminal-content" tabindex="0" aria-label="Terminal output. Scroll to explore.">
+                    <div class="terminal-logo-wrap">
+                        <img src="hfxsystem-logo.png" class="terminal-logo" alt="HFXSystem logo">
                     </div>
 
                     <div class="terminal-version">
@@ -138,41 +398,73 @@
                     </div>
 
                     <div class="terminal-line">
+                        <span class="terminal-key">HOST</span>
+                        <span class="terminal-value">hfxsystem</span>
+                    </div>
+
+                    <div class="terminal-line">
                         <span class="terminal-key">KERNEL</span>
                         <span class="terminal-value">Linux x86_64</span>
                     </div>
 
                     <div class="terminal-line">
+                        <span class="terminal-key">UPTIME</span>
+                        <span class="terminal-value">System uptime information</span>
+                    </div>
+
+                    <div class="terminal-line">
                         <span class="terminal-key">CPU</span>
-                        <span class="terminal-value">Processor Information</span>
+                        <span class="terminal-value">Processor information</span>
                     </div>
 
                     <div class="terminal-line">
                         <span class="terminal-key">MEMORY</span>
-                        <span class="terminal-value">RAM Information</span>
+                        <span class="terminal-value">RAM usage / total</span>
                     </div>
 
                     <div class="terminal-line">
                         <span class="terminal-key">STORAGE</span>
-                        <span class="terminal-value">Disk Information</span>
+                        <span class="terminal-value">Disk usage / total</span>
                     </div>
 
                     <div class="terminal-line">
                         <span class="terminal-key">NETWORK</span>
-                        <span class="terminal-value">Network Information</span>
+                        <span class="terminal-value">Network information</span>
                     </div>
 
                     <div class="terminal-separator"></div>
 
-                    <div class="terminal-prompt">
-                        <span>root@linux:~#</span> hfxsystem
-                        <span class="cursor" aria-hidden="true"></span>
+                    <div class="terminal-command-line">
+                        <span class="prompt">root@hfxsystem:~#</span> hfxsystem
+                    </div>
+                    <div class="terminal-output">
+                        HFXSystem system information preview<br>
+                        Ready to inspect your Linux machine.
+                    </div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">root@hfxsystem:~#</span> uname -a
+                    </div>
+                    <div class="terminal-output">
+                        Linux hfxsystem x86_64 GNU/Linux
+                    </div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">root@hfxsystem:~#</span> free -h
+                    </div>
+                    <div class="terminal-output">
+                        Memory overview — use HFXSystem for a complete report.
+                    </div>
+
+                    <div class="terminal-command-line">
+                        <span class="prompt">root@hfxsystem:~#</span>
+                        <span class="cursor" aria-hidden="true">▋</span>
                     </div>
                 </div>
 
                 <div class="terminal-footer">
                     <span><span class="status-dot" aria-hidden="true"></span> TERMINAL PREVIEW</span>
-                    <span>HFXSYSTEM</span>
+                    <span>SCROLL TO EXPLORE</span>
                 </div>
             </div>
         </section>
@@ -374,7 +666,7 @@
             <div class="footer-brand">
                 <a href="index.html" class="brand" aria-label="HFXSystem home">
                     <div class="brand-icon">
-                        <img src="hfxsystem.png" alt="HFXSystem logo">
+                        <img src="hfxsystem-logo.png" alt="HFXSystem logo">
                     </div>
                     <div class="brand-name">HFX<span>System</span></div>
                 </a>
@@ -417,5 +709,40 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <script>
+        /* Touch/click background ripple */
+        (() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let lastRipple = 0;
+
+            function createRipple(x, y) {
+                if (reduceMotion.matches) return;
+
+                const now = Date.now();
+                if (now - lastRipple < 90) return;
+                lastRipple = now;
+
+                const ripple = document.createElement("span");
+                ripple.className = "hfx-touch-ripple";
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                document.body.appendChild(ripple);
+
+                ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+            }
+
+            document.addEventListener("pointerdown", event => {
+                if (event.pointerType === "touch" || event.pointerType === "mouse") {
+                    createRipple(event.clientX, event.clientY);
+                }
+            }, { passive: true });
+        })();
+
+        /* Ensure Lucide icons render after page scripts */
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
 </body>
 </html>
